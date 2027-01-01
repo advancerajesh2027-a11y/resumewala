@@ -469,3 +469,14 @@ return res.status(400).json({ error: 'Invalid action' });
 <FollowUp>
 Once all three files are committed on GitHub, refresh **resumewala-seven.vercel.app** and let me know if you want help **connecting your custom `.in` domain** or **testing any button**!
 </FollowUp>
+function downloadCleanJPG() {
+  drawPreview(false);
+  const canvas = document.getElementById('previewCanvas'), link = document.createElement('a');
+  link.download = `${currentMode}-ResumeWala.jpg`;
+  link.href = canvas.toDataURL('image/jpeg', 0.96);
+  link.click();
+}
+
+const params = new URLSearchParams(window.location.search), urlMode = params.get('mode'), activeMode = modeConfigs[urlMode] ? urlMode : 'free';
+setMode(activeMode, document.querySelector(`.mode-${activeMode}`));
+if (params.get('admin') === '1') adminFreeUnlock();
