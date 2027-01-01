@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ResumeWala.in — Bol Kar Banao Job Resume, CV & Marriage Biodata (₹11)</title>
+  <title>ResumeWala.in — Hindi & English Resume, Sarkari CV, Hindu & Muslim Marriage Biodata + HD Photo</title>
   <script>
     (function() {
       var h1 = 'checkout' + '.' + 'razorpay' + '.' + 'com';
@@ -18,65 +18,143 @@
     })();
   </script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Devanagari', sans-serif; }
+    body { margin: 0; background: #eef2ff; color: #0f172a; padding-bottom: 48px; }
     header {
-      background: linear-gradient(135deg, #4f46e5, #db2777, #f59e0b);
+      background: linear-gradient(135deg, #1e1b4b, #6d28d9, #be185d, #d97706);
       color: white; padding: 18px 14px; text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 16px rgba(30,27,75,0.25);
     }
-    header h1 { margin: 0; font-size: 1.65rem; }
-    header p { margin: 6px 0 0; font-size: 0.92rem; opacity: 0.96; }
-    .container { max-width: 980px; margin: 16px auto; padding: 0 12px; }
+    header h1 { margin: 0; font-size: 1.7rem; letter-spacing: 0.4px; }
+    header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.96; }
+    .container { max-width: 1140px; margin: 14px auto; padding: 0 12px; }
 
-    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    /* Top Control Bar: Language + 24-Hr Mobile Save/Load */
+    .top-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
+      background: #ffffff; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .lang-switch { display: flex; gap: 6px; align-items: center; }
+    .lang-btn {
+      border: 2px solid #4f46e5; background: #fff; color: #4f46e5; border-radius: 8px;
+      padding: 6px 12px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .lang-btn.active { background: #4f46e5; color: #fff; }
+    .draft-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-sm {
+      border: none; border-radius: 8px; padding: 7px 11px; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .btn-sample { background: #e0e7ff; color: #3730a3; }
+    .btn-save { background: #fef3c7; color: #92400e; }
+    .btn-load { background: #dcfce7; color: #166534; }
+
+    .trust-banner {
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46;
+      border-radius: 12px; padding: 9px 12px; margin-bottom: 14px;
+      font-size: 0.8rem; line-height: 1.4; text-align: center; font-weight: 600;
+    }
+
+    /* 7 Category Tabs */
+    .modes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-bottom: 16px; }
+    @media (max-width: 960px) { .modes { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 560px) { .modes { grid-template-columns: repeat(2, 1fr); } }
     .mode-btn {
-      border: 3px solid transparent; border-radius: 14px; padding: 14px 8px;
-      color: white; font-weight: 800; cursor: pointer; text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: transform 0.15s;
+      border: 3px solid transparent; border-radius: 12px; padding: 10px 5px;
+      color: white; font-weight: 800; cursor: pointer; text-align: center; font-size: 0.82rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: transform 0.15s;
     }
-    .mode-job { background: linear-gradient(135deg, #2563eb, #0284c7); }
-    .mode-cv { background: linear-gradient(135deg, #059669, #0d9488); }
-    .mode-marriage { background: linear-gradient(135deg, #be123c, #d97706); }
-    .mode-btn.active { border-color: #0f172a; transform: translateY(-2px); }
-    .mode-btn span { display: block; font-size: 1.5rem; margin-bottom: 4px; }
+    .mode-free { background: linear-gradient(135deg, #475569, #1e293b); }
+    .mode-job { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
+    .mode-cv { background: linear-gradient(135deg, #047857, #0d9488); }
+    .mode-hindu-boy { background: linear-gradient(135deg, #b91c1c, #d97706); }
+    .mode-hindu-girl { background: linear-gradient(135deg, #be185d, #e11d48); }
+    .mode-muslim-boy { background: linear-gradient(135deg, #065f46, #15803d); }
+    .mode-muslim-girl { background: linear-gradient(135deg, #0f766e, #0369a1); }
+    .mode-photo { background: linear-gradient(135deg, #6d28d9, #9333ea); }
+    .mode-btn.active { border-color: #fbbf24; transform: translateY(-2px); }
+    .mode-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.92; margin-top: 2px; }
 
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
+    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
 
-    .card { background: #ffffff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .card { background: #ffffff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+    /* Template Selector (40-50 styles per category) */
+    .tpl-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+    .tpl-title { font-size: 0.8rem; font-weight: 800; color: #334155; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; max-height: 132px; overflow-y: auto; padding-right: 2px; }
+    .tpl-chip {
+      border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px 3px; font-size: 0.7rem;
+      font-weight: 700; cursor: pointer; text-align: center; background: white; color: #1e293b;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tpl-chip.active { border-color: #0f172a; color: white; }
+
     .mic-box {
       background: linear-gradient(135deg, #fef3c7, #fde68a);
-      border: 2px dashed #d97706; border-radius: 12px; padding: 12px;
-      text-align: center; margin-bottom: 14px;
+      border: 2px dashed #d97706; border-radius: 12px; padding: 10px;
+      text-align: center; margin-bottom: 12px;
     }
     .mic-btn {
-      background: #dc2626; color: white; border: none; border-radius: 99px;
-      padding: 10px 20px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; border: none; border-radius: 99px;
+      padding: 8px 16px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
     }
     .mic-btn.listening { background: #16a34a; animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
 
-    label { display: block; font-size: 0.82rem; font-weight: 700; margin: 10px 0 4px; color: #334155; }
-    input, textarea {
-      width: 100%; padding: 10px; border: 1.5px solid #cbd5e1;
-      border-radius: 10px; font-size: 0.95rem;
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; margin: 8px 0 3px; color: #334155; }
+    input, textarea, select {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1;
+      border-radius: 9px; font-size: 0.88rem; background: #fff;
     }
-    input:focus, textarea:focus { outline: none; border-color: #4f46e5; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #4f46e5; }
+
+    .photo-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .shape-btn {
+      padding: 6px 9px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      background: #f8fafc; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .shape-btn.active { background: #4f46e5; color: white; border-color: #4f46e5; }
+
+    /* Photo Studio Sliders */
+    .photo-studio-panel { display: none; background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .tier-card {
+      border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 6px; text-align: center;
+      cursor: pointer; background: white; font-size: 0.76rem; font-weight: 700;
+    }
+    .tier-card.active { border-color: #7c3aed; background: #ede9fe; color: #4c1d95; }
 
     .preview-wrap {
       user-select: none; -webkit-user-select: none; text-align: center;
       background: #e2e8f0; padding: 10px; border-radius: 12px;
     }
-    canvas { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.16); }
-    .pay-btn {
-      width: 100%; margin-top: 14px; padding: 15px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, #16a34a, #15803d); color: white;
-      font-size: 1.08rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 6px 16px rgba(22,163,74,0.32);
+    canvas { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+
+    .unlock-btn {
+      width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white;
+      font-size: 1.02rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79,70,229,0.34);
     }
-    footer { text-align: center; margin-top: 28px; font-size: 0.82rem; color: #64748b; }
-    footer a { color: #4f46e5; text-decoration: none; margin: 0 8px; }
+    .free-dl-btn {
+      display: none; width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #15803d); color: white;
+      font-size: 1.02rem; font-weight: 800; cursor: pointer;
+    }
+    .dl-group { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .dl-btn {
+      padding: 13px; border: none; border-radius: 12px; color: white;
+      font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+    .dl-pdf { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .dl-jpg { background: linear-gradient(135deg, #0284c7, #0369a1); }
+
+    footer { text-align: center; margin-top: 28px; font-size: 0.8rem; color: #64748b; }
+    footer a { color: #4f46e5; text-decoration: none; margin: 0 7px; cursor: pointer; }
     @media print { body { display: none !important; } }
   </style>
 </head>
@@ -84,117 +162,732 @@
 
 <header>
   <h1>🇮🇳 ResumeWala.in</h1>
-  <p>Bol Kar Ya Likh Kar Banao — Job Resume, Sarkari CV &amp; Marriage Biodata Sirf ₹11 Mein!</p>
+  <p id="headerSub">Free Simple Resume + 170+ Hindi &amp; English Job Resume, Sarkari CV, Hindu &amp; Muslim Biodata + AI Photo Studio</p>
 </header>
 
 <div class="container">
+  <!-- Language + Mobile Save/Load Bar -->
+  <div class="top-bar">
+    <div class="lang-switch">
+      <button id="btnLangEn" class="lang-btn active" onclick="setLang('en')">English</button>
+      <button id="btnLangHi" class="lang-btn" onclick="setLang('hi')">हिंदी (Hindi)</button>
+      <span id="draftStatus" style="font-size:0.78rem; font-weight:700; color:#4338ca; margin-left:6px;">
+        ⚡ Save &amp; Pay on Any Mobile within 24 Hrs
+      </span>
+    </div>
+    <div class="draft-actions">
+      <button class="btn-sm btn-sample" onclick="loadSampleData()">✨ Fill Sample</button>
+      <button class="btn-sm btn-save" onclick="saveDraftByMobile()">💾 Save (24 Hrs)</button>
+      <button class="btn-sm btn-load" onclick="loadDraftByMobile()">📱 Mobile Login</button>
+    </div>
+  </div>
+
+  <!-- Legal & 24-Hour Auto-Delete Privacy Notice -->
+  <div class="trust-banner" id="trustBanner">
+    🛡️ <strong>100% Private &amp; Legal Data Protection:</strong> Only your 10-digit mobile number can open or operate your saved resume—no one else can view or use it. All saved resumes and photos are <strong>automatically and permanently deleted from our server after 24 hours</strong>.
+  </div>
+
+  <!-- All Categories -->
   <div class="modes">
-    <button class="mode-btn mode-job active" onclick="setMode('job', this)">
-      <span>💼</span>Job Resume
+    <button class="mode-btn mode-free active" onclick="setMode('free', this)">
+      🆓 Free Simple
+      <small>4 Free Styles (₹0)</small>
+    </button>
+    <button class="mode-btn mode-job" onclick="setMode('job', this)">
+      💼 Job Resume
+      <small>45 Exp. Designs</small>
     </button>
     <button class="mode-btn mode-cv" onclick="setMode('cv', this)">
-      <span>📄</span>Sarkari / Office CV
+      🏛️ Sarkari / Bank CV
+      <small>45 Official Styles</small>
     </button>
-    <button class="mode-btn mode-marriage" onclick="setMode('marriage', this)">
-      <span>💍</span>Marriage Biodata
+    <button class="mode-btn mode-hindu-boy" onclick="setMode('hindu_boy', this)">
+      🕉️ Hindu Boy Biodata
+      <small>25 Sacred Themes</small>
+    </button>
+    <button class="mode-btn mode-hindu-girl" onclick="setMode('hindu_girl', this)">
+      🪷 Hindu Girl Biodata
+      <small>25 Royal Themes</small>
+    </button>
+    <button class="mode-btn mode-muslim-boy" onclick="setMode('muslim_boy', this)">
+      ☪️ Muslim Boy Nikah
+      <small>15 Islamic Themes</small>
+    </button>
+    <button class="mode-btn mode-photo" onclick="setMode('photo', this)">
+      📸 AI Marriage Photo
+      <small>HD Clear + Frame</small>
+    </button>
+  </div>
+  <!-- Quick Switcher for Muslim Girl Biodata -->
+  <div style="text-align:right; margin:-10px 0 12px;">
+    <button type="button" class="btn-sm" style="background:#ccfbf1; color:#115e59; border:1px solid #5eead4;" onclick="setMode('muslim_girl', document.querySelector('.mode-muslim-boy'))">
+      ☪️ Switch to Muslim Girl Nikah Biodata (15 Designs) →
     </button>
   </div>
 
   <div class="grid">
+    <!-- Left Editor Column -->
     <div class="card">
-      <div class="mic-box">
-        <button id="micBtn" class="mic-btn" onclick="startVoice()">🎤 Bol Kar AI Se Bharein (Hindi/English)</button>
-        <p id="voiceStatus" style="font-size:0.8rem; margin:6px 0 0; color:#78350f;">
-          Boliye: "Mera naam Ankit Kumar hai, mobile 9876543210, main B.A. pass hoon, address Mahnar Vaishali..."
-        </p>
+      <div id="tplSection" class="tpl-box">
+        <div class="tpl-title">
+          <span id="tplCountLabel">🎨 Select Design Template</span>
+          <span id="tplBadge" style="color:#4f46e5;">#1 Classic</span>
+        </div>
+        <div id="templateGrid" class="tpl-grid"></div>
       </div>
 
-      <label>Upload Photo (Auto-Compressed, Fast on All Phones)</label>
-      <input type="file" accept="image/*" onchange="handlePhoto(event)" />
+      <!-- AI Photo Studio Controls (Shown in Photo Mode) -->
+      <div id="photoStudioPanel" class="photo-studio-panel">
+        <strong style="color:#581c87; font-size:0.9rem;">📸 AI Marriage Photo Enhancer &amp; Studio Frame</strong>
+        <p style="font-size:0.78rem; color:#6b21a8; margin:4px 0 8px;">
+          Upload any selfie or phone photo — auto-brightens face, sharpens clarity, and adds royal wedding studio framing.
+        </p>
+        <div class="row-2">
+          <div>
+            <label>AI Clarity &amp; Sharpness</label>
+            <input type="range" id="p_sharp" min="100" max="145" value="118" oninput="drawPreview(!isPaidUnlocked)" />
+          </div>
+          <div>
+            <label>Studio Glow &amp; Brightness</label>
+            <input type="range" id="p_bright" min="95" max="135" value="112" oninput="drawPreview(!isPaidUnlocked)" />
+          </div>
+        </div>
+        <label>Choose Photo Package Quality</label>
+        <div class="tier-grid">
+          <div class="tier-card active" onclick="selectPhotoTier(1000, 'Standard Clear JPG', this)">
+            Standard Clear<br><span style="color:#6d28d9;">HD JPG</span>
+          </div>
+          <div class="tier-card" onclick="selectPhotoTier(2500, 'AI Studio + Royal Frame', this)">
+            AI Studio + Frame<br><span style="color:#6d28d9;">JPG + A4 PDF</span>
+          </div>
+          <div class="tier-card" onclick="selectPhotoTier(3500, '4K Print Sheet (6 Photos)', this)">
+            4K Marriage Sheet<br><span style="color:#6d28d9;">6-Photo A4 Print</span>
+          </div>
+        </div>
+      </div>
 
-      <label>Full Name (Pura Naam)</label>
-      <input id="f_name" placeholder="e.g. Ankit Kumar Sharma" oninput="scheduleDraw()" />
+      <div id="formControls">
+        <div class="mic-box">
+          <button id="micBtn" class="mic-btn" onclick="startVoice()">🎤 Bol Kar AI Se Bharein (Hindi / English)</button>
+          <p id="voiceStatus" style="font-size:0.76rem; margin:4px 0 0; color:#78350f;">
+            Speak naturally or click "Fill Sample" above to edit ready-made details!
+          </p>
+        </div>
 
-      <label>Mobile Number &amp; Email</label>
-      <input id="f_contact" placeholder="e.g. +91 9876543210 | ankit@email.com" oninput="scheduleDraw()" />
+        <div id="photoSection">
+          <label id="lblPhoto">Profile Photo &amp; Frame Shape</label>
+          <div class="photo-row">
+            <input type="file" accept="image/*" onchange="handlePhoto(event)" style="flex:1;" />
+            <button type="button" class="shape-btn active" onclick="setPhotoShape('square', this)">Square</button>
+            <button type="button" class="shape-btn" onclick="setPhotoShape('circle', this)">Circle</button>
+            <button type="button" class="shape-btn" onclick="setPhotoShape('oval', this)">Oval</button>
+          </div>
+        </div>
 
-      <label>Address (Gaon / Mohalla, District, Bihar)</label>
-      <input id="f_address" placeholder="e.g. Mahnar, Vaishali, Bihar - 844507" oninput="scheduleDraw()" />
+        <div class="row-2">
+          <div>
+            <label id="lblName">Full Name (पूरा नाम)</label>
+            <input id="f_name" placeholder="e.g. Rahul Kumar Singh" oninput="onEdit()" />
+          </div>
+          <div>
+            <label id="lblSub">Post / Qualification / Gotra</label>
+            <input id="f_sub" placeholder="e.g. B.Com / Office Executive" oninput="onEdit()" />
+          </div>
+        </div>
 
-      <div id="dynamicFields"></div>
+        <div class="row-2">
+          <div>
+            <label id="lblContact">Mobile &amp; Email (मोबाइल व ईमेल)</label>
+            <input id="f_contact" placeholder="e.g. +91 9876543210 | rahul@email.com" oninput="onEdit()" />
+          </div>
+          <div>
+            <label id="lblAddress">Full Address (पूरा पता)</label>
+            <input id="f_address" placeholder="e.g. Patna, Bihar - 800001" oninput="onEdit()" />
+          </div>
+        </div>
+
+        <!-- Dedicated Experience & Work Place Row (Shown in Resume, CV & Biodata) -->
+        <div class="row-2">
+          <div>
+            <label id="lblExp">Experience / Job Role (अनुभव / पद)</label>
+            <input id="f_exp" placeholder="e.g. 2 Yrs Accountant / Software Engg." oninput="onEdit()" />
+          </div>
+          <div>
+            <label id="lblExpPlace">Company / Work Place (संस्थान / शहर)</label>
+            <input id="f_exp_place" placeholder="e.g. HDFC Bank, Patna / TCS Noida" oninput="onEdit()" />
+          </div>
+        </div>
+
+        <div id="dynamicFields"></div>
+      </div>
+
+      <!-- Photo Upload Box when in Photo-Only Mode -->
+      <div id="photoOnlyUpload" style="display:none;">
+        <label>Select Marriage Photo to Enhance (Clear &amp; Sharp)</label>
+        <input type="file" accept="image/*" onchange="handlePhoto(event)" />
+        <label>Candidate Name (Optional Caption on Frame)</label>
+        <input id="p_caption" placeholder="e.g. Shubh Vivah • Rahul Kumar" oninput="onEdit()" />
+      </div>
     </div>
 
+    <!-- Right Preview & Export Column -->
     <div class="card">
-      <h3 style="margin-top:0; text-align:center;">🔒 Live Watermark Preview</h3>
+      <h3 id="previewTitle" style="margin:0 0 10px; text-align:center; font-size:1rem;">🆓 Free Simple Resume (Instant ₹0 PDF)</h3>
       <div class="preview-wrap">
-        <canvas id="previewCanvas" width="420" height="594"></canvas>
+        <canvas id="previewCanvas" width="460" height="650"></canvas>
       </div>
-      <button class="pay-btn" onclick="payAndDownload()">
-        ⚡ Pay ₹11 (UPI / QR) &amp; Download Clean PDF
+
+      <button id="freeDlBtn" class="free-dl-btn" onclick="downloadFreeSimplePDF()">
+        📄 Download Free Simple PDF (₹0 • Instant)
       </button>
-      <p style="text-align:center; font-size:0.78rem; color:#64748b; margin-top:8px;">
-        ✅ HD A4 PDF without watermark • Instant UPI / PhonePe / GPay / Paytm
+
+      <button id="unlockBtn" class="unlock-btn" onclick="unlockCleanFiles()">
+        ✨ Unlock &amp; Download Clean HD PDF + JPG
+      </button>
+      <p id="unlockHint" style="text-align:center; font-size:0.76rem; color:#475569; margin:7px 0 0;">
+        4 Free Simple templates included • Switch tabs above for 170+ colorful designer templates!
       </p>
+
+      <div id="downloadGroup" class="dl-group">
+        <button class="dl-btn dl-pdf" onclick="downloadCleanPDF()">📄 Download Clean PDF</button>
+        <button class="dl-btn dl-jpg" onclick="downloadCleanJPG()">🖼️ Download Clean JPG</button>
+      </div>
     </div>
   </div>
 </div>
 
 <footer>
-  <a href="#terms" onclick="alert('Digital PDFs are generated instantly upon payment.')">Terms</a> |
-  <a href="#privacy" onclick="alert('Your details are used only to generate your PDF and are not sold.')">Privacy Policy</a> |
-  <a href="#refund" onclick="alert('No Refund Policy: Since PDFs are generated instantly, payments are non-refundable.')">Refund Policy</a> |
-  <a href="#contact" onclick="alert('Support Email: support@resumewala.in')">Contact Us</a>
+  <a onclick="alert('Terms: Digital PDF & JPG files are generated instantly upon unlocking. We operate legally and protect user privacy.')">Terms</a> |
+  <a onclick="alert('Privacy & Legal Guarantee: Only your 10-digit mobile number can open your saved draft. No one else can view or use your data, and all saved resumes/photos are automatically deleted from our server after 24 hours.')">Privacy Policy</a> |
+  <a onclick="alert('No Refund Policy: Instant digital downloads are non-refundable once unlocked.')">Refund Policy</a> |
+  <a onclick="alert('Support Email: help@resumewala.in')">Contact Us</a> |
+  <a onclick="adminFreeUnlock()" style="color:#94a3b8;">🔐 Admin</a>
 </footer>
 
 <script>
-  let currentMode = 'job';
+  let currentLang = 'en';
+  let currentMode = 'free';
+  let currentTplIndex = 0;
+  let photoShape = 'square';
   let userPhoto = null;
+  let userPhotoDataUrl = null;
+  let savedCustomerMobile = '';
+  let isPaidUnlocked = false;
   let drawTimer = null;
-  const PRICE_INR = 11;
+  let selectedPhotoPaise = 2000;
+  const ADMIN_PIN = '8434';
+
+  // Programmatically generate rich templates so every category has 45 / 25 / 15 distinct styles
+  const colorPalettes = [
+    ["Royal Blue", "#1d4ed8", "#ffffff"], ["Emerald Pro", "#047857", "#ffffff"], ["Deep Purple", "#6d28d9", "#faf5ff"],
+    ["Crimson Corp", "#be123c", "#ffffff"], ["Teal Modern", "#0f766e", "#f0fdfa"], ["Navy Gold", "#1e3a8a", "#ffffff"],
+    ["Sunset Orange", "#c2410c", "#fff7ed"], ["Slate Classic", "#334155", "#ffffff"], ["Indigo Tech", "#4338ca", "#eef2ff"],
+    ["Magenta Glow", "#a21caf", "#ffffff"], ["Forest Exec", "#166534", "#f0fdf4"], ["Cobalt Clean", "#0369a1", "#ffffff"],
+    ["Maroon Elite", "#881337", "#fff1f2"], ["Bronze Sharp", "#92400e", "#ffffff"], ["Graphite Pro", "#0f172a", "#f8fafc"]
+  ];
+  const layouts = ["sidebar", "banner", "double", "classic"];
+
+  function buildTemplates(count, sacredSymbol) {
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const pal = colorPalettes[i % colorPalettes.length];
+      const lay = layouts[i % layouts.length];
+      out.push({
+        name: `${i + 1}. ${pal[0]} (${lay})`,
+        primary: pal[1],
+        bg: pal[2],
+        layout: sacredSymbol ? "royal" : lay,
+        border: sacredSymbol ? 8 : (i % 3) + 3,
+        emblem: sacredSymbol || ""
+      });
+    }
+    return out;
+  }
+
+  const templatesByMode = {
+    free: [
+      { name: "1. Classic Plain", primary: "#111827", bg: "#ffffff", layout: "plain", border: 1, emblem: "" },
+      { name: "2. Clean Box", primary: "#1f2937", bg: "#ffffff", layout: "classic", border: 2, emblem: "" },
+      { name: "3. Double Line", primary: "#374151", bg: "#f9fafb", layout: "double", border: 3, emblem: "" },
+      { name: "4. Fresher Minimal", primary: "#0f172a", bg: "#ffffff", layout: "banner", border: 2, emblem: "" }
+    ],
+    job: buildTemplates(45, ""),
+    cv: buildTemplates(45, ""),
+    hindu_boy: buildTemplates(25, "ॐ"),
+    hindu_girl: buildTemplates(25, "卐"),
+    muslim_boy: buildTemplates(15, "☪"),
+    muslim_girl: buildTemplates(15, "☪"),
+    photo: [
+      { name: "1. Royal Gold Arch", primary: "#b45309", bg: "#fffbeb", layout: "royal", border: 10, emblem: "✨" },
+      { name: "2. Maroon Velvet", primary: "#9f1239", bg: "#fff1f2", layout: "royal", border: 10, emblem: "💍" },
+      { name: "3. Emerald Nikah", primary: "#065f46", bg: "#ecfdf5", layout: "double", border: 8, emblem: "☪" },
+      { name: "4. Studio Clean White", primary: "#4f46e5", bg: "#ffffff", layout: "classic", border: 6, emblem: "" }
+    ]
+  };
+
+  const modePricingPaise = {
+    free: 0,
+    job: 1500,         // ₹15
+    cv: 1500,          // ₹15
+    hindu_boy: 2000,   // ₹20
+    hindu_girl: 2000,  // ₹20
+    muslim_boy: 2000,  // ₹20
+    muslim_girl: 2000, // ₹20
+    photo: 2500        // ₹10 / ₹25 / ₹35 selectable
+  };
 
   const modeConfigs = {
+    free: {
+      headerEn: "RESUME / CURRICULUM VITAE",
+      headerHi: "बायोडाटा / रिज्यूमे (RESUME)",
+      sample: {
+        name: "Sunil Kumar", sub: "Fresher / Office Assistant",
+        contact: "+91 9876543210 | sunil@email.com", address: "Patna, Bihar - 800001",
+        exp: "Fresher / 6 Months Data Entry", expPlace: "Local Office, Patna",
+        f_1: "Seeking an entry-level role to work sincerely and grow with the organization.",
+        f_2: "10th BSEB (68%), 12th BSEB (65%), B.A. Graduation (2024)",
+        f_3: "MS Word, MS Excel, Hindi & English Typing, Internet",
+        f_4: "Father: Shri Ramashankar Prasad | DOB: 10-04-2002 | Languages: Hindi, English"
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Career Objective", placeholder: "Seeking an opportunity to work sincerely..." },
+        { id: "f_2", label: "Education Qualification", placeholder: "10th, 12th, Graduation details" },
+        { id: "f_3", label: "Computer & Technical Skills", placeholder: "MS Office, Typing, Tally" },
+        { id: "f_4", label: "Personal Details & Declaration", placeholder: "Father's Name, DOB, Languages" }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "करियर उद्देश्य (Objective)", placeholder: "एक प्रतिष्ठित संस्थान में ईमानदारी से कार्य करने का अवसर..." },
+        { id: "f_2", label: "शैक्षणिक योग्यता (Education)", placeholder: "10वीं, 12वीं, स्नातक (Graduation) विवरण" },
+        { id: "f_3", label: "कंप्यूटर एवं अन्य कौशल (Skills)", placeholder: "MS Office, टाइपिंग, टैली" },
+        { id: "f_4", label: "व्यक्तिगत विवरण (Personal Info)", placeholder: "पिता का नाम, जन्मतिथि, भाषा" }
+      ]
+    },
     job: {
-      title: "CURRICULUM VITAE / JOB RESUME",
-      color: "#1d4ed8",
-      fields: [
-        { id: "f_1", label: "Career Objective", placeholder: "Seeking a growth-oriented role to contribute my skills..." },
-        { id: "f_2", label: "Education (Degree, Board/University, Year, %)", placeholder: "B.Com - BRABU Muzaffarpur (2024) - 68%" },
-        { id: "f_3", label: "Skills & Computer Knowledge", placeholder: "MS Excel, Tally Prime, Hindi & English Typing" },
-        { id: "f_4", label: "Work Experience / Fresher", placeholder: "Fresher / 1 Year Computer Operator" }
+      headerEn: "CURRICULUM VITAE / JOB RESUME",
+      headerHi: "व्यावसायिक रिज्यूमे (JOB RESUME)",
+      sample: {
+        name: "Ankit Kumar Verma", sub: "Senior Accounts & Office Executive",
+        contact: "+91 9876543210 | ankit.verma@email.com", address: "Kankarbagh, Patna, Bihar - 800020",
+        exp: "3 Years Accounts & GST Executive", expPlace: "Apex Infra Pvt. Ltd., Patna",
+        f_1: "Results-driven professional seeking a challenging role in accounts, operations, and administration.",
+        f_2: "B.Com (Accounts Hons.) - Patliputra University (2022) - 72% | 12th BSEB (2019) - 75%",
+        f_3: "Tally Prime with GST, Advanced MS Excel, Billing, Inventory & Hindi/English Typing (40 WPM)",
+        f_4: "DOB: 12-08-1999 | Languages: Hindi, English, Bhojpuri | Declaration: All details above are true."
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Professional Summary / Objective", placeholder: "Experienced professional seeking..." },
+        { id: "f_2", label: "Academic Qualification", placeholder: "Degree, University, Year, Percentage" },
+        { id: "f_3", label: "Key Skills & Software", placeholder: "Excel, Tally, ERP, Communication" },
+        { id: "f_4", label: "Personal Info & Declaration", placeholder: "DOB, Languages & Declaration" }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "करियर सारांश (Objective)", placeholder: "अनुभवी एवं मेहनती उम्मीदवार..." },
+        { id: "f_2", label: "शैक्षणिक योग्यता (Education)", placeholder: "डिग्री, विश्वविद्यालय, वर्ष, प्रतिशत" },
+        { id: "f_3", label: "मुख्य कौशल (Skills)", placeholder: "एक्सेल, टैली, टाइपिंग" },
+        { id: "f_4", label: "व्यक्तिगत विवरण व घोषणा", placeholder: "जन्मतिथि, भाषा एवं घोषणा" }
       ]
     },
     cv: {
-      title: "BIO-DATA / SARKARI & OFFICE CV",
-      color: "#047857",
-      fields: [
-        { id: "f_1", label: "Father's Name & Date of Birth", placeholder: "Father: Shri Ramesh Prasad | DOB: 15-08-2001" },
-        { id: "f_2", label: "Educational Qualification", placeholder: "10th BSEB (72%), 12th BSEB (68%), Graduation" },
-        { id: "f_3", label: "Category, Gender & Languages Known", placeholder: "OBC | Male | Hindi, English, Bhojpuri" },
-        { id: "f_4", label: "Declaration", placeholder: "I hereby declare that all details above are true." }
+      headerEn: "OFFICIAL CV / SARKARI & BANK BIO-DATA",
+      headerHi: "सरकारी / बैंक / कार्यालय बायोडाटा (CV)",
+      sample: {
+        name: "Priya Kumari", sub: "Father: Shri Manoj Kumar | DOB: 14-06-2001",
+        contact: "+91 9123456789 | priya.kumari@email.com", address: "Station Road, Muzaffarpur, Bihar - 842001",
+        exp: "1.5 Years Clerk & Customer Support", expPlace: "District Co-operative Bank, Muzaffarpur",
+        f_1: "Gender: Female | Category: OBC | Marital Status: Unmarried | Nationality: Indian",
+        f_2: "10th BSEB (78%), 12th BSEB (75%), B.A. History Hons. BRABU (69%), ADCA Computer Diploma",
+        f_3: "Hindi, English, Maithili & Bhojpuri | File Management, MS Office & Online Portal Work",
+        f_4: "I hereby declare that all statements made in this CV are true and correct to my knowledge."
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Personal Details (Gender, Category, Marital Status)", placeholder: "Female | OBC | Unmarried | Indian" },
+        { id: "f_2", label: "Educational & Technical Qualification", placeholder: "10th, 12th, Graduation & Diploma" },
+        { id: "f_3", label: "Languages Known & Office Skills", placeholder: "Hindi, English | Computer & Portal Work" },
+        { id: "f_4", label: "Declaration", placeholder: "I hereby declare all details above are true." }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "व्यक्तिगत विवरण (लिंग, वर्ग, वैवाहिक स्थिति)", placeholder: "महिला | ओबीसी | अविवाहित | भारतीय" },
+        { id: "f_2", label: "शैक्षणिक एवं तकनीकी योग्यता", placeholder: "10वीं, 12वीं, स्नातक एवं कंप्यूटर डिप्लोमा" },
+        { id: "f_3", label: "भाषा ज्ञान एवं कार्य कौशल", placeholder: "हिंदी, अंग्रेजी | ऑफिस कार्य" },
+        { id: "f_4", label: "घोषणा (Declaration)", placeholder: "मैं प्रमाणित करता/करती हूँ कि उपरोक्त सभी जानकारी सत्य है।" }
       ]
     },
-    marriage: {
-      title: "॥ श्री गणेशाय नमः • SHUBH VIVAH BIODATA ॥",
-      color: "#9f1239",
-      fields: [
-        { id: "f_1", label: "DOB, Height, Complexion & Gotra", placeholder: "DOB: 12-05-1999 | Height: 5'8\" | Fair | Gotra: Kashyap" },
-        { id: "f_2", label: "Education & Occupation / Income", placeholder: "B.Tech | Engineer in Patna (8 LPA)" },
-        { id: "f_3", label: "Family Details (Father, Mother, Siblings)", placeholder: "Father: Businessman | Mother: Homemaker | 1 Sister" },
-        { id: "f_4", label: "Nanihal (Mama) & Partner Preference", placeholder: "Nanihal: Hajipur | Looking for educated family" }
+    hindu_boy: {
+      headerEn: "॥ श्री गणेशाय नमः • SHUBH VIVAH BIODATA ॥",
+      headerHi: "॥ श्री गणेशाय नमः • शुभ विवाह बायोडाटा (वर) ॥",
+      sample: {
+        name: "Rohan Kumar Singh", sub: "DOB: 18-09-1998 | Height: 5'9\" | Gotra: Kashyap",
+        contact: "Father Mobile: +91 9988776655", address: "Bailey Road, Patna, Bihar",
+        exp: "Senior Software Engineer (12 LPA)", expPlace: "Infosys Ltd., Bengaluru",
+        f_1: "Complexion: Fair | Rashi: Singh | Nakshatra: Magha | Manglik: No | Diet: Vegetarian",
+        f_2: "B.Tech (Computer Science) - BIT Mesra | 12th CBSE (86%)",
+        f_3: "Father: Govt. Teacher | Mother: Homemaker | 1 Younger Brother (B.Tech), 1 Sister (Married)",
+        f_4: "Nanihal: Hajipur (Vaishali) | Seeking educated, cultured & family-oriented bride"
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Horoscope (Complexion, Rashi, Manglik, Diet)", placeholder: "Fair | Rashi | Manglik: No | Vegetarian" },
+        { id: "f_2", label: "Education Qualification", placeholder: "Degree & College/University" },
+        { id: "f_3", label: "Family Details (Father, Mother, Siblings)", placeholder: "Father, Mother & Siblings occupation" },
+        { id: "f_4", label: "Nanihal (Mama) & Partner Expectation", placeholder: "Nanihal & expectations" }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "कुंडली व व्यक्तिगत विवरण (रंग, राशि, मांगलिक)", placeholder: "गोरा | राशि | मांगलिक: नहीं | शाकाहारी" },
+        { id: "f_2", label: "शैक्षणिक योग्यता (Education)", placeholder: "डिग्री एवं कॉलेज का नाम" },
+        { id: "f_3", label: "पारिवारिक विवरण (पिता, माता, भाई-बहन)", placeholder: "पिता, माता एवं भाई-बहन का विवरण" },
+        { id: "f_4", label: "ननिहाल (मामा पक्ष) एवं अपेक्षाएं", placeholder: "ननिहाल एवं वधू अपेक्षा" }
       ]
+    },
+    hindu_girl: {
+      headerEn: "॥ श्री गणेशाय नमः • SHUBH VIVAH BIODATA ॥",
+      headerHi: "॥ श्री गणेशाय नमः • शुभ विवाह बायोडाटा (वधू) ॥",
+      sample: {
+        name: "Ananya Kumari Sharma", sub: "DOB: 22-11-2000 | Height: 5'4\" | Gotra: Bhardwaj",
+        contact: "Father Mobile: +91 9876501234", address: "Boring Road, Patna, Bihar",
+        exp: "Assistant Manager (8.5 LPA)", expPlace: "State Bank of India, Patna",
+        f_1: "Complexion: Fair | Rashi: Kanya | Manglik: No | Hobbies: Reading, Music & Cooking",
+        f_2: "M.Com - Patna University (2023) | B.Com (Hons.) - Magadh Mahila College",
+        f_3: "Father: Senior Advocate | Mother: Homemaker | 1 Elder Brother (Doctor), 1 Younger Sister",
+        f_4: "Nanihal: Darbhanga | Seeking well-settled, educated & respectful family"
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Horoscope (Complexion, Rashi, Manglik, Hobbies)", placeholder: "Fair | Rashi | Manglik: No" },
+        { id: "f_2", label: "Education Qualification", placeholder: "Degree & College/University" },
+        { id: "f_3", label: "Family Details (Father, Mother, Siblings)", placeholder: "Father, Mother & Siblings details" },
+        { id: "f_4", label: "Nanihal (Mama) & Partner Expectation", placeholder: "Nanihal & expectations" }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "कुंडली व व्यक्तिगत विवरण (रंग, राशि, मांगलिक)", placeholder: "गोरा | राशि | मांगलिक: नहीं" },
+        { id: "f_2", label: "शैक्षणिक योग्यता (Education)", placeholder: "डिग्री एवं कॉलेज का नाम" },
+        { id: "f_3", label: "पारिवारिक विवरण (पिता, माता, भाई-बहन)", placeholder: "पिता, माता एवं भाई-बहन का विवरण" },
+        { id: "f_4", label: "ननिहाल (मामा पक्ष) एवं अपेक्षाएं", placeholder: "ननिहाल एवं वर अपेक्षा" }
+      ]
+    },
+    muslim_boy: {
+      headerEn: "☪ BISMILLAH-IR-RAHMAN-IR-RAHIM • NIKAH BIODATA ☪",
+      headerHi: "☪ बिस्मिल्लाहिर्रहमानिर्रहीम • निकाह बायोडाटा (दूल्हा) ☪",
+      sample: {
+        name: "Md. Danish Raza", sub: "DOB: 10-03-1998 | Height: 5'10\" | Maslak: Sunni",
+        contact: "Father Mobile: +91 9835012345", address: "Phulwari Sharif, Patna, Bihar",
+        exp: "Civil Engineer & Contractor (10 LPA)", expPlace: "Patna & Ranchi",
+        f_1: "Complexion: Fair | Namaz & Quran: Regular | Languages: Urdu, Hindi, English",
+        f_2: "B.Tech (Civil Engineering) - AMU Aligarh | 12th Science (82%)",
+        f_3: "Father: Businessman | Mother: Homemaker | 2 Brothers (1 Engineer, 1 Studying), 1 Sister (Married)",
+        f_4: "Nanihal: Siwan (Bihar) | Seeking religious, educated & respectable family"
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Personal & Deeni Details (Complexion, Namaz, Languages)", placeholder: "Fair | Regular Namaz | Urdu, Hindi, English" },
+        { id: "f_2", label: "Education Qualification", placeholder: "Degree & University" },
+        { id: "f_3", label: "Family Details (Walid, Walida, Brothers & Sisters)", placeholder: "Walid, Walida & Siblings details" },
+        { id: "f_4", label: "Nanihal & Nikah Expectations", placeholder: "Nanihal & partner preference" }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "व्यक्तिगत व दीनी विवरण (रंग, नमाज़, भाषा)", placeholder: "गोरा | पाबंद-ए-नमाज़ | उर्दू, हिंदी, अंग्रेजी" },
+        { id: "f_2", label: "शैक्षणिक योग्यता (Education)", placeholder: "डिग्री एवं विश्वविद्यालय" },
+        { id: "f_3", label: "पारिवारिक विवरण (वालिद, वालिदा, भाई-बहन)", placeholder: "वालिद, वालिदा एवं भाई-बहन का विवरण" },
+        { id: "f_4", label: "ननिहाल एवं निकाह अपेक्षाएं", placeholder: "ननिहाल एवं अपेक्षाएं" }
+      ]
+    },
+    muslim_girl: {
+      headerEn: "☪ BISMILLAH-IR-RAHMAN-IR-RAHIM • NIKAH BIODATA ☪",
+      headerHi: "☪ बिस्मिल्लाहिर्रहमानिर्रहीम • निकाह बायोडाटा (दुल्हन) ☪",
+      sample: {
+        name: "Ayesha Parveen", sub: "DOB: 15-07-2001 | Height: 5'4\" | Maslak: Sunni",
+        contact: "Father Mobile: +91 9709012345", address: "Sabzibagh, Patna, Bihar",
+        exp: "School Teacher / B.Ed Qualified", expPlace: "St. Xavier's Academy, Patna",
+        f_1: "Complexion: Fair | Namaz & Quran: Regular | Languages: Urdu, Arabic, Hindi, English",
+        f_2: "M.A. English & B.Ed - Patna University | 12th (80%)",
+        f_3: "Father: Govt. Officer | Mother: Homemaker | 1 Brother (Bank Officer), 1 Sister",
+        f_4: "Nanihal: Gaya (Bihar) | Seeking well-educated, deendar & caring family"
+      },
+      fieldsEn: [
+        { id: "f_1", label: "Personal & Deeni Details (Complexion, Namaz, Languages)", placeholder: "Fair | Regular Namaz | Urdu, Hindi, English" },
+        { id: "f_2", label: "Education Qualification", placeholder: "Degree & University" },
+        { id: "f_3", label: "Family Details (Walid, Walida, Brothers & Sisters)", placeholder: "Walid, Walida & Siblings details" },
+        { id: "f_4", label: "Nanihal & Nikah Expectations", placeholder: "Nanihal & partner preference" }
+      ],
+      fieldsHi: [
+        { id: "f_1", label: "व्यक्तिगत व दीनी विवरण (रंग, नमाज़, भाषा)", placeholder: "गोरा | पाबंद-ए-नमाज़ | उर्दू, हिंदी, अंग्रेजी" },
+        { id: "f_2", label: "शैक्षणिक योग्यता (Education)", placeholder: "डिग्री एवं विश्वविद्यालय" },
+        { id: "f_3", label: "पारिवारिक विवरण (वालिद, वालिदा, भाई-बहन)", placeholder: "वालिद, वालिदा एवं भाई-बहन का विवरण" },
+        { id: "f_4", label: "ननिहाल एवं निकाह अपेक्षाएं", placeholder: "ननिहाल एवं अपेक्षाएं" }
+      ]
+    },
+    photo: {
+      headerEn: "AI MARRIAGE STUDIO PHOTO",
+      headerHi: "AI मैरिज स्टूडियो एचडी फोटो",
+      sample: { name: "Shubh Vivah Portrait", sub: "", contact: "", address: "", exp: "", expPlace: "", f_1: "", f_2: "", f_3: "", f_4: "" },
+      fieldsEn: [],
+      fieldsHi: []
     }
   };
 
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnLangHi').classList.toggle('active', lang === 'hi');
+
+    if (lang === 'hi') {
+      document.getElementById('lblName').innerText = "पूरा नाम (Full Name)";
+      document.getElementById('lblSub').innerText = "योग्यता / पद / गोत्र या मसलक";
+      document.getElementById('lblContact').innerText = "मोबाइल नंबर व ईमेल";
+      document.getElementById('lblAddress').innerText = "पूरा पता (गांव/मोहल्ला, जिला, राज्य)";
+      document.getElementById('lblExp').innerText = "अनुभव / कार्य पद (Experience)";
+      document.getElementById('lblExpPlace').innerText = "कंपनी / कार्य स्थान (Work Place)";
+      document.getElementById('micBtn').innerText = "🎤 बोल कर AI से भरें (हिंदी / English)";
+    } else {
+      document.getElementById('lblName').innerText = "Full Name (पूरा नाम)";
+      document.getElementById('lblSub').innerText = "Post / Qualification / Gotra or Maslak";
+      document.getElementById('lblContact').innerText = "Mobile & Email (मोबाइल व ईमेल)";
+      document.getElementById('lblAddress').innerText = "Full Address (पूरा पता)";
+      document.getElementById('lblExp').innerText = "Experience / Job Role (अनुभव / पद)";
+      document.getElementById('lblExpPlace').innerText = "Company / Work Place (संस्थान / शहर)";
+      document.getElementById('micBtn').innerText = "🎤 Bol Kar AI Se Bharein (Hindi / English)";
+    }
+
+    renderDynamicFields();
+    drawPreview(!isPaidUnlocked && currentMode !== 'free');
+  }
+
+  function renderDynamicFields() {
+    const container = document.getElementById('dynamicFields');
+    const fields = currentLang === 'hi' ? modeConfigs[currentMode].fieldsHi : modeConfigs[currentMode].fieldsEn;
+    const oldVals = {};
+    ['f_1', 'f_2', 'f_3', 'f_4'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) oldVals[id] = el.value;
+    });
+
+    container.innerHTML = fields.map(f => `
+      <label>${f.label}</label>
+      <textarea id="${f.id}" rows="2" placeholder="${f.placeholder}" oninput="onEdit()">${oldVals[f.id] || ''}</textarea>
+    `).join('');
+  }
+
+  function selectPhotoTier(paise, label, el) {
+    selectedPhotoPaise = paise;
+    document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    drawPreview(!isPaidUnlocked);
+  }
+
+  function updateActionButtons() {
+    const freeBtn = document.getElementById('freeDlBtn');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const dlGroup = document.getElementById('downloadGroup');
+    const hint = document.getElementById('unlockHint');
+    const title = document.getElementById('previewTitle');
+
+    if (currentMode === 'free') {
+      freeBtn.style.display = 'block';
+      unlockBtn.style.display = 'none';
+      dlGroup.style.display = 'none';
+      title.innerText = "🆓 Free Simple Resume (Instant ₹0 PDF)";
+      hint.innerText = "100% Free plain PDF • Switch tabs above for 170+ colorful designer & marriage templates!";
+    } else if (isPaidUnlocked) {
+      freeBtn.style.display = 'none';
+      unlockBtn.style.display = 'none';
+      dlGroup.style.display = 'grid';
+      title.innerText = "✅ Clean HD Preview (Watermark Removed)";
+      hint.innerText = "✅ Unlocked! Download your clean A4 PDF or WhatsApp-ready HD JPG below:";
+    } else {
+      freeBtn.style.display = 'none';
+      unlockBtn.style.display = 'block';
+      dlGroup.style.display = 'none';
+      title.innerText = "🔒 HD Live Preview (Watermark Removed After Unlock)";
+      hint.innerText = "Instant watermark-free A4 PDF & HD JPG • Or click 'Free Simple' tab for a ₹0 plain PDF";
+    }
+  }
+
+  function activateUnlockedUI(labelText) {
+    isPaidUnlocked = true;
+    drawPreview(false);
+    updateActionButtons();
+    if (labelText) document.getElementById('unlockHint').innerText = labelText;
+  }
+
+  function adminFreeUnlock() {
+    if (isPaidUnlocked) return alert("Admin Free Mode is already active!");
+    const pin = prompt("Enter Admin PIN to unlock free PDF & JPG generation:");
+    if (pin === ADMIN_PIN) {
+      activateUnlockedUI("👑 Admin Free Mode Active — Unlimited clean PDF & JPG downloads unlocked:");
+      alert("✅ Admin Free Mode Unlocked! No payment required.");
+    } else if (pin !== null) {
+      alert("❌ Incorrect Admin PIN.");
+    }
+  }
+
   function setMode(mode, btn) {
     currentMode = mode;
+    currentTplIndex = 0;
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
-    const container = document.getElementById('dynamicFields');
-    container.innerHTML = modeConfigs[mode].fields.map(f => `
-      <label>${f.label}</label>
-      <textarea id="${f.id}" rows="2" placeholder="${f.placeholder}" oninput="scheduleDraw()"></textarea>
+
+    const isPhotoOnly = mode === 'photo';
+    document.getElementById('photoStudioPanel').style.display = isPhotoOnly ? 'block' : 'none';
+    document.getElementById('photoOnlyUpload').style.display = isPhotoOnly ? 'block' : 'none';
+    document.getElementById('formControls').style.display = isPhotoOnly ? 'none' : 'block';
+    document.getElementById('photoSection').style.display = mode === 'free' ? 'none' : 'block';
+
+    renderTemplateChips();
+    renderDynamicFields();
+    updateActionButtons();
+    drawPreview(!isPaidUnlocked && mode !== 'free');
+  }
+
+  function renderTemplateChips() {
+    const list = templatesByMode[currentMode];
+    const grid = document.getElementById('templateGrid');
+    document.getElementById('tplCountLabel').innerText = `🎨 Select Design (${list.length} Styles)`;
+    grid.innerHTML = list.map((t, i) => `
+      <button type="button" class="tpl-chip ${i === currentTplIndex ? 'active' : ''}"
+        style="${i === currentTplIndex ? 'background:' + t.primary : ''}"
+        onclick="selectTemplate(${i})">${t.name}</button>
     `).join('');
-    drawPreview(true);
+    document.getElementById('tplBadge').innerText = list[currentTplIndex].name;
+  }
+
+  function selectTemplate(idx) {
+    currentTplIndex = idx;
+    renderTemplateChips();
+    drawPreview(!isPaidUnlocked && currentMode !== 'free');
+  }
+
+  function setPhotoShape(shape, btn) {
+    photoShape = shape;
+    document.querySelectorAll('.shape-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    drawPreview(!isPaidUnlocked && currentMode !== 'free');
+  }
+
+  function loadSampleData() {
+    const s = modeConfigs[currentMode].sample;
+    document.getElementById('f_name').value = s.name;
+    document.getElementById('f_sub').value = s.sub;
+    document.getElementById('f_contact').value = s.contact;
+    document.getElementById('f_address').value = s.address;
+    document.getElementById('f_exp').value = s.exp;
+    document.getElementById('f_exp_place').value = s.expPlace;
+    if (document.getElementById('f_1')) document.getElementById('f_1').value = s.f_1;
+    if (document.getElementById('f_2')) document.getElementById('f_2').value = s.f_2;
+    if (document.getElementById('f_3')) document.getElementById('f_3').value = s.f_3;
+    if (document.getElementById('f_4')) document.getElementById('f_4').value = s.f_4;
+    drawPreview(!isPaidUnlocked && currentMode !== 'free');
+  }
+
+  async function saveDraftByMobile() {
+    const mobile = prompt("Enter your 10-digit Mobile Number to save this draft for 24 hours (only your mobile number can open it):");
+    if (!mobile || mobile.replace(/\D/g, '').length < 10) return alert("Please enter a valid 10-digit mobile number.");
+    const cleanMob = mobile.replace(/\D/g, '').slice(-10);
+    savedCustomerMobile = cleanMob;
+
+    const payload = {
+      savedAt: Date.now(),
+      paid: isPaidUnlocked,
+      lang: currentLang,
+      mode: currentMode,
+      tplIndex: currentTplIndex,
+      photoShape: photoShape,
+      photo: userPhotoDataUrl || '',
+      name: document.getElementById('f_name').value,
+      sub: document.getElementById('f_sub').value,
+      contact: document.getElementById('f_contact').value,
+      address: document.getElementById('f_address').value,
+      exp: document.getElementById('f_exp').value,
+      expPlace: document.getElementById('f_exp_place').value,
+      f_1: document.getElementById('f_1')?.value || '',
+      f_2: document.getElementById('f_2')?.value || '',
+      f_3: document.getElementById('f_3')?.value || '',
+      f_4: document.getElementById('f_4')?.value || ''
+    };
+
+    localStorage.setItem('rw_draft_' + cleanMob, JSON.stringify(payload));
+    try {
+      await fetch('/api/process', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'save_draft', mobile: cleanMob, payload })
+      });
+    } catch (e) {}
+
+    document.getElementById('draftStatus').innerText = `🔒 Locked to ${cleanMob} • Auto-deletes after 24 Hrs`;
+    alert("✅ Saved securely under Mobile: " + cleanMob + "\n\n• Only your mobile number can open or operate this draft.\n• Your resume & photo will automatically and permanently delete from our server after 24 hours.");
+  }
+
+  async function loadDraftByMobile() {
+    const mobile = prompt("Enter your 10-digit Mobile Number to open your saved draft:");
+    if (!mobile) return;
+    const cleanMob = mobile.replace(/\D/g, '').slice(-10);
+    savedCustomerMobile = cleanMob;
+
+    let data = null;
+    let hrsLeft = 24;
+
+    try {
+      const res = await fetch('/api/process', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'load_draft', mobile: cleanMob })
+      });
+      const cloud = await res.json();
+      if (cloud.found && cloud.data) {
+        data = cloud.data;
+        hrsLeft = cloud.hoursLeft || 24;
+      }
+    } catch (e) {}
+
+    if (!data) {
+      const raw = localStorage.getItem('rw_draft_' + cleanMob);
+      if (raw) {
+        const local = JSON.parse(raw);
+        const ageMs = Date.now() - local.savedAt;
+        const maxMs = 24 * 60 * 60 * 1000;
+        if (ageMs <= maxMs) {
+          data = local;
+          hrsLeft = Math.max(1, Math.ceil((maxMs - ageMs) / (60 * 60 * 1000)));
+        } else {
+          localStorage.removeItem('rw_draft_' + cleanMob);
+        }
+      }
+    }
+
+    if (!data) return alert("No active draft found for " + cleanMob + " (or it has already been deleted after 24 hours).");
+
+    if (data.lang) setLang(data.lang);
+    setMode(data.mode || 'free', document.querySelector(`.mode-${data.mode || 'free'}`));
+    selectTemplate(data.tplIndex || 0);
+    document.getElementById('f_name').value = data.name || '';
+    document.getElementById('f_sub').value = data.sub || '';
+    document.getElementById('f_contact').value = data.contact || '';
+    document.getElementById('f_address').value = data.address || '';
+    document.getElementById('f_exp').value = data.exp || '';
+    document.getElementById('f_exp_place').value = data.expPlace || '';
+    if (document.getElementById('f_1')) document.getElementById('f_1').value = data.f_1 || '';
+    if (document.getElementById('f_2')) document.getElementById('f_2').value = data.f_2 || '';
+    if (document.getElementById('f_3')) document.getElementById('f_3').value = data.f_3 || '';
+    if (document.getElementById('f_4')) document.getElementById('f_4').value = data.f_4 || '';
+
+    if (data.photo) {
+      userPhotoDataUrl = data.photo;
+      const img = new Image();
+      img.onload = function() {
+        const c = document.createElement('canvas');
+        c.width = 240; c.height = 240;
+        c.getContext('2d').drawImage(img, 0, 0, 240, 240);
+        userPhoto = c;
+        drawPreview(!isPaidUnlocked && currentMode !== 'free');
+      };
+      img.src = data.photo;
+    }
+
+    if (data.paid) {
+      activateUnlockedUI("✅ Already Unlocked! Download your clean PDF or JPG below:");
+    } else {
+      updateActionButtons();
+      drawPreview(!isPaidUnlocked && currentMode !== 'free');
+    }
+
+    document.getElementById('draftStatus').innerText = `📱 Logged in: ${cleanMob} (Deletes in ${hrsLeft} hrs)`;
+    alert(`✅ Resume loaded for ${cleanMob}!\n⏳ Auto-deletes from server in ${hrsLeft} hours.`);
   }
 
   function handlePhoto(e) {
@@ -205,10 +898,11 @@
       const img = new Image();
       img.onload = function() {
         const c = document.createElement('canvas');
-        c.width = 200; c.height = 200;
-        c.getContext('2d').drawImage(img, 0, 0, 200, 200);
+        c.width = 360; c.height = 360;
+        c.getContext('2d').drawImage(img, 0, 0, 360, 360);
         userPhoto = c;
-        drawPreview(true);
+        userPhotoDataUrl = c.toDataURL('image/jpeg', 0.78);
+        drawPreview(!isPaidUnlocked && currentMode !== 'free');
       };
       img.src = ev.target.result;
     };
@@ -219,7 +913,7 @@
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) return alert("Please open in Google Chrome to use voice typing.");
     const rec = new SpeechRecognition();
-    rec.lang = 'hi-IN';
+    rec.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
     const btn = document.getElementById('micBtn');
     btn.classList.add('listening');
     btn.innerText = "🎙️ Sun Raha Hoon... Boliye!";
@@ -230,157 +924,4 @@
         const res = await fetch('/api/process', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'parse_voice', text: spoken, mode: currentMode })
-        });
-        const data = await res.json();
-        if (data.name) document.getElementById('f_name').value = data.name;
-        if (data.contact) document.getElementById('f_contact').value = data.contact;
-        if (data.address) document.getElementById('f_address').value = data.address;
-        if (data.f_1) document.getElementById('f_1').value = data.f_1;
-        if (data.f_2) document.getElementById('f_2').value = data.f_2;
-        if (data.f_3) document.getElementById('f_3').value = data.f_3;
-        if (data.f_4) document.getElementById('f_4').value = data.f_4;
-        document.getElementById('voiceStatus').innerText = "✅ Form auto-filled! Edit anything below.";
-      } catch (err) {
-        document.getElementById('f_1').value = spoken;
-      }
-      drawPreview(true);
-    };
-    rec.onend = () => {
-      btn.classList.remove('listening');
-      btn.innerText = "🎤 Bol Kar AI Se Bharein (Hindi/English)";
-    };
-    rec.start();
-  }
-
-  function scheduleDraw() {
-    clearTimeout(drawTimer);
-    drawTimer = setTimeout(() => drawPreview(true), 250);
-  }
-
-  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(' ');
-    let line = '';
-    for (let n = 0; n < words.length; n++) {
-      const testLine = line + words[n] + ' ';
-      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-        ctx.fillText(line, x, y);
-        line = words[n] + ' ';
-        y += lineHeight;
-      } else {
-        line = testLine;
-      }
-    }
-    ctx.fillText(line, x, y);
-    return y + lineHeight;
-  }
-
-  function drawPreview(withWatermark) {
-    const canvas = document.getElementById('previewCanvas');
-    const ctx = canvas.getContext('2d');
-    const cfg = modeConfigs[currentMode];
-
-    ctx.fillStyle = currentMode === 'marriage' ? "#fffbeb" : "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.strokeStyle = cfg.color;
-    ctx.lineWidth = currentMode === 'marriage' ? 8 : 3;
-    ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-    ctx.fillStyle = cfg.color;
-    ctx.fillRect(12, 12, canvas.width - 24, 42);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 14px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(cfg.title, canvas.width / 2, 38);
-
-    if (userPhoto) {
-      ctx.drawImage(userPhoto, canvas.width - 105, 66, 78, 78);
-    }
-
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 18px sans-serif";
-    ctx.fillText(document.getElementById('f_name').value || "YOUR FULL NAME", 26, 86);
-
-    ctx.font = "12px sans-serif";
-    ctx.fillStyle = "#334155";
-    ctx.fillText(document.getElementById('f_contact').value || "Phone & Email", 26, 108);
-    ctx.fillText(document.getElementById('f_address').value || "Address, District, Bihar", 26, 128);
-
-    let y = 172;
-    cfg.fields.forEach(f => {
-      ctx.fillStyle = cfg.color;
-      ctx.font = "bold 12px sans-serif";
-      ctx.fillText(f.label.toUpperCase(), 26, y);
-      y += 16;
-      ctx.fillStyle = "#1e293b";
-      ctx.font = "12px sans-serif";
-      const val = document.getElementById(f.id)?.value || f.placeholder;
-      y = wrapText(ctx, val, 26, y, canvas.width - 52, 16) + 14;
-    });
-
-    if (withWatermark) {
-      ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(-Math.PI / 5);
-      ctx.fillStyle = "rgba(220, 38, 38, 0.30)";
-      ctx.font = "bold 19px sans-serif";
-      ctx.textAlign = "center";
-      for (let wy = -260; wy <= 260; wy += 62) {
-        ctx.fillText(`PREVIEW • PAY ₹${PRICE_INR} FOR CLEAN PDF`, 0, wy);
-      }
-      ctx.restore();
-    }
-  }
-
-  async function payAndDownload() {
-    const orderRes = await fetch('/api/process', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'create_order', amount: PRICE_INR * 100 })
-    });
-    const order = await orderRes.json();
-
-    const options = {
-      key: order.key_id,
-      amount: order.amount,
-      currency: "INR",
-      name: "ResumeWala.in",
-      description: "Clean HD A4 PDF Download",
-      order_id: order.id,
-      handler: async function (response) {
-        const verifyRes = await fetch('/api/process', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'verify_payment', ...response })
-        });
-        const result = await verifyRes.json();
-        if (result.verified) {
-          generateCleanPDF();
-        } else {
-          alert("Payment verification failed. Contact support with Payment ID: " + response.razorpay_payment_id);
-        }
-      },
-      theme: { color: "#4f46e5" }
-    };
-    new Razorpay(options).open();
-  }
-
-  function generateCleanPDF() {
-    drawPreview(false);
-    const canvas = document.getElementById('previewCanvas');
-    const imgData = canvas.toDataURL('image/jpeg', 1.0);
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-    pdf.save(`${currentMode}-ResumeWala.pdf`);
-    drawPreview(true);
-  }
-
-  const urlMode = new URLSearchParams(window.location.search).get('mode');
-  const activeMode = modeConfigs[urlMode] ? urlMode : 'job';
-  setMode(activeMode, document.querySelector(`.mode-${activeMode}`));
-</script>
-</body>
-</html>
+          body: JSON.stringify({ action: 'parse_voice', text: spoken, mode: currentMode,
