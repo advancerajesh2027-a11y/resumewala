@@ -1,9 +1,9 @@
 (function loadExternalLibs() {
   const s1 = document.createElement('script');
-  s1.src = 'https://razorpay.com';
+  s1.src = 'https://' + 'razorpay.com';
   document.head.appendChild(s1);
   const s2 = document.createElement('script');
-  s2.src = 'https://cloudflare.com';
+  s2.src = 'https://' + 'cloudflare.com';
   document.head.appendChild(s2);
 })();
 
@@ -12,8 +12,8 @@ let userPhoto = null, userPhotoDataUrl = null, savedCustomerMobile = '', isPaidU
 const ADMIN_PIN = '8434';
 
 const i18n = {
-  en: { lblName: "Full Name", lblSub: "Subtitle / Father's Name / Gotra", lblContact: "Mobile & Email", lblAddress: "Full Address", lblExp: "Work Experience / Occupation", lblExpPlace: "Work Place / Company / Posting City", lblPhoto: "Upload Photo (Auto AI Cutout + Studio Backdrop)" },
-  hi: { lblName: "पूरा नाम (Full Name)", lblSub: "पिता का नाम / पद / गोत्र", lblContact: "मोबाइल नंबर और ईमेल", lblAddress: "पूरा पता (गाँव/मोहल्ला, जिला, राज्य)", lblExp: "कार्य अनुभव / नौकरी या व्यवसाय", lblExpPlace: "कार्य स्थल / ऑफिस / शहर का नाम", lblPhoto: "फोटो अपलोड करें (AI कटआउट व स्टूडियो बैकग्राउंड)" }
+  en: { lblName: "Full Name", lblSub: "Subtitle / Father's Name / Gotra", lblContact: "Mobile & Email", lblAddress: "Full Address", lblExp: "Work Experience / Occupation", lblExpPlace: "Work Place / Company / Posting City", lblPhoto: "Upload Photo (Auto AI Cutout + 60 Studio Backdrops)" },
+  hi: { lblName: "पूरा नाम (Full Name)", lblSub: "पिता का नाम / पद / गोत्र", lblContact: "मोबाइल नंबर और ईमेल", lblAddress: "पूरा पता (गाँव/मोहल्ला, जिला, राज्य)", lblExp: "कार्य अनुभव / नौकरी या व्यवसाय", lblExpPlace: "कार्य स्थल / ऑफिस / शहर का नाम", lblPhoto: "फोटो अपलोड करें (AI कटआउट व 60 स्टूडियो बैकग्राउंड)" }
 };
 
 function setLang(l, btn) {
@@ -29,7 +29,7 @@ function buildTemplates(count, palettes, layouts, prices, motif) {
   const out = [];
   for (let i = 0; i < count; i++) {
     const p = palettes[i % palettes.length], layout = layouts[i % layouts.length], price = prices[i % prices.length];
-    out.push({ name: `#${i + 1} ${p.label}`, primary: p.primary, bg: p.bg, style: p.style || 'solid', layout, price, motif, border: price >= 30 ? 9 : price >= 20 ? 6 : price > 0 ? 3 : 1 });
+    out.push({ name: `#${i + 1} ${p.label}`, primary: p.primary, bg: p.bg, accent: p.accent || p.primary, style: p.style || 'solid', layout, price, motif, border: price >= 30 ? 9 : price >= 20 ? 6 : price > 0 ? 3 : 1 });
   }
   return out;
 }
@@ -62,18 +62,49 @@ const muslimGirlPalettes = [
   { label: "Saffron Pearl", primary: "#b45309", bg: "#fffbeb" }
 ];
 
-const studioBackdrops = [
-  { label: "Blue Curtain & Tile", primary: "#1d4ed8", bg: "#dbeafe", style: "blue_tile_room" },
-  { label: "Waterfall Garden", primary: "#047857", bg: "#dcfce7", style: "waterfall_garden" },
-  { label: "Moonlight Night Lawn", primary: "#1e3a8a", bg: "#e0e7ff", style: "moonlight_lawn" },
-  { label: "Neon Fairy Ring", primary: "#b45309", bg: "#fef3c7", style: "neon_ring" },
-  { label: "Brick & Lanterns", primary: "#9a3412", bg: "#ffedd5", style: "brick_lantern" },
-  { label: "Floral Pink Curtain", primary: "#9f1239", bg: "#fce7f3", style: "floral_curtain" },
-  { label: "Royal Palace Arch", primary: "#92400e", bg: "#fef3c7", style: "palace_arch" },
-  { label: "DSLR Color Bokeh", primary: "#6d28d9", bg: "#f3e8ff", style: "dslr_bokeh" },
-  { label: "Studio Blue BG", primary: "#1d4ed8", bg: "#dbeafe", style: "studio_gradient" },
-  { label: "Clean White Studio", primary: "#0f172a", bg: "#ffffff", style: "solid" }
-];
+function build60StudioBackdrops() {
+  const themes = [
+    { label: "Blue Curtain & Tile", primary: "#1d4ed8", bg: "#dbeafe", accent: "#4338ca", style: "blue_tile_room" },
+    { label: "Waterfall Garden", primary: "#047857", bg: "#dcfce7", accent: "#0284c7", style: "waterfall_garden" },
+    { label: "Moonlight Night Lawn", primary: "#1e3a8a", bg: "#e0e7ff", accent: "#0f172a", style: "moonlight_lawn" },
+    { label: "Neon Fairy Ring", primary: "#b45309", bg: "#fef3c7", accent: "#f59e0b", style: "neon_ring" },
+    { label: "Brick & Lanterns", primary: "#9a3412", bg: "#ffedd5", accent: "#1e293b", style: "brick_lantern" },
+    { label: "Floral Pink Curtain", primary: "#9f1239", bg: "#fce7f3", accent: "#f43f5e", style: "floral_curtain" },
+    { label: "Royal Palace Arch", primary: "#92400e", bg: "#fef3c7", accent: "#d97706", style: "palace_arch" },
+    { label: "DSLR Color Bokeh", primary: "#6d28d9", bg: "#f3e8ff", accent: "#db2777", style: "dslr_bokeh" },
+    { label: "Heart Flower Bridge", primary: "#be185d", bg: "#fdf2f8", accent: "#0284c7", style: "heart_bridge" },
+    { label: "Taj Marble Garden", primary: "#0f766e", bg: "#f0fdfa", accent: "#0369a1", style: "palace_arch" },
+    { label: "Red Velvet Mandap", primary: "#b91c1c", bg: "#fef2f2", accent: "#f59e0b", style: "floral_curtain" },
+    { label: "Emerald Nikah Hall", primary: "#065f46", bg: "#ecfdf5", accent: "#10b981", style: "blue_tile_room" },
+    { label: "Sunset Lake Pier", primary: "#c2410c", bg: "#fff7ed", accent: "#ea580c", style: "waterfall_garden" },
+    { label: "Peacock Royal Wall", primary: "#1e40af", bg: "#eff6ff", accent: "#0d9488", style: "blue_tile_room" },
+    { label: "Marigold Haldi Stage", primary: "#d97706", bg: "#fffbeb", accent: "#ea580c", style: "floral_curtain" },
+    { label: "Lavender Mist Studio", primary: "#7e22ce", bg: "#faf5ff", accent: "#a855f7", style: "dslr_bokeh" },
+    { label: "Rose Gold Chandelier", primary: "#be123c", bg: "#fff1f2", accent: "#f43f5e", style: "neon_ring" },
+    { label: "Starry Eid Courtyard", primary: "#115e59", bg: "#f0fdfa", accent: "#0f172a", style: "moonlight_lawn" },
+    { label: "Studio Passport Blue", primary: "#1d4ed8", bg: "#dbeafe", accent: "#2563eb", style: "studio_gradient" },
+    { label: "Clean White Passport", primary: "#0f172a", bg: "#ffffff", accent: "#e2e8f0", style: "solid" }
+  ];
+  const variants = ["Classic", "Royal", "HD Glow"];
+  const prices = [15, 20, 25];
+  const list = [];
+  for (let i = 0; i < 60; i++) {
+    const t = themes[i % themes.length];
+    const v = variants[Math.floor(i / themes.length)];
+    list.push({
+      name: `#${i + 1} ${t.label} (${v})`,
+      primary: t.primary,
+      bg: t.bg,
+      accent: t.accent,
+      style: t.style,
+      layout: "portrait",
+      price: prices[i % prices.length],
+      motif: "portrait",
+      border: 8
+    });
+  }
+  return list;
+}
 
 const templatesByMode = {
   free: buildTemplates(4, [{ label: "Plain B&W", primary: "#111827", bg: "#ffffff" }, { label: "Clean Slate", primary: "#334155", bg: "#ffffff" }, { label: "Simple Line", primary: "#1f2937", bg: "#f8fafc" }, { label: "Classic Box", primary: "#0f172a", bg: "#ffffff" }], ["plain"], [0], "none"),
@@ -83,7 +114,7 @@ const templatesByMode = {
   hgirl: buildTemplates(25, hinduGirlPalettes, ["royal", "double"], [20, 25, 30, 35], "hindu"),
   mboy: buildTemplates(15, muslimBoyPalettes, ["royal", "double"], [20, 25, 30, 35], "muslim"),
   mgirl: buildTemplates(15, muslimGirlPalettes, ["royal", "double"], [20, 25, 30, 35], "muslim"),
-  photo: buildTemplates(10, studioBackdrops, ["portrait"], [15, 20], "portrait")
+  photo: build60StudioBackdrops()
 };
 
 const modeConfigs = {
@@ -122,7 +153,7 @@ const modeConfigs = {
     sample: { name: "Ayesha Parveen", sub: "DOB: 15-07-2001 | Height: 5'4\" | Maslak: Sunni", contact: "Father Mobile: +91 9709012345", address: "Sabzibagh, Patna, Bihar", exp: "School Teacher / Homemaker", exp_place: "Patna, Bihar", f_1: "Complexion: Fair | Namazi, Quran Sharif Complete | Cooking & Stitching", f_2: "M.A. English & B.Ed (Patna Women's College)", f_3: "Father: Businessman | Mother: Homemaker | 1 Elder Brother (Engineer), 1 Younger Sister", f_4: "Nanihal: Gaya | Seeking deendar, well-educated & caring family" },
     fields: [{ id: "f_1", label: "Maslak, Deen, Height & Skills", placeholder: "Sunni | Quran | Homemaking" }, { id: "f_2", label: "Education & Qualifications", placeholder: "M.A. / B.Ed / Graduation" }, { id: "f_3", label: "Family Details (Walid, Walida, Siblings)", placeholder: "Father, Mother & Siblings" }, { id: "f_4", label: "Nanihal & Partner Expectations", placeholder: "Nanihal & expectations" }]
   },
-  photo: { enHeader: "AI HD MARRIAGE STUDIO PORTRAIT", hiHeader: "AI HD विवाह स्टूडियो फोटो", sample: { name: "Ananya Kumari", sub: "M.Com • Patna, Bihar", contact: "", address: "", exp: "", exp_place: "", f_1: "", f_2: "", f_3: "", f_4: "" }, fields: [] }
+  photo: { enHeader: "AI HD MARRIAGE STUDIO PORTRAIT (60 BACKDROPS)", hiHeader: "AI HD विवाह स्टूडियो फोटो (60 बैकग्राउंड)", sample: { name: "Ananya Kumari", sub: "M.Com • Patna, Bihar", contact: "", address: "", exp: "", exp_place: "", f_1: "", f_2: "", f_3: "", f_4: "" }, fields: [] }
 };
 
 function getCurrentPricePaise() { const tpl = templatesByMode[currentMode][currentTplIndex]; return (tpl ? tpl.price : 15) * 100; }
@@ -247,7 +278,7 @@ function handlePhoto(e) {
   reader.readAsDataURL(file);
 }
 
-function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
+function drawStudioBackdrop(ctx, px, py, size, style, primary, bg, accent) {
   ctx.save();
   ctx.beginPath();
   ctx.rect(px, py, size, size);
@@ -255,11 +286,11 @@ function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
 
   if (style === 'blue_tile_room') {
     const wallGrad = ctx.createLinearGradient(px, py, px + size, py + size * 0.72);
-    wallGrad.addColorStop(0, "#4338ca"); wallGrad.addColorStop(1, "#93c5fd");
+    wallGrad.addColorStop(0, accent || "#4338ca"); wallGrad.addColorStop(1, bg || "#93c5fd");
     ctx.fillStyle = wallGrad; ctx.fillRect(px, py, size, size * 0.72);
     const floorY = py + size * 0.72;
-    ctx.fillStyle = "#1e3a8a"; ctx.fillRect(px, floorY, size, size * 0.28);
-    ctx.strokeStyle = "#bfdbfe"; ctx.lineWidth = 1;
+    ctx.fillStyle = primary; ctx.fillRect(px, floorY, size, size * 0.28);
+    ctx.strokeStyle = "#ffffffaa"; ctx.lineWidth = 1;
     for (let r = 0; r < 5; r++) {
       const y = floorY + (r * size * 0.056);
       ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + size, y); ctx.stroke();
@@ -267,15 +298,15 @@ function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
     for (let c = -2; c <= 10; c++) {
       ctx.beginPath(); ctx.moveTo(px + c * (size / 8), floorY); ctx.lineTo(px + (c - 1) * (size / 6), py + size); ctx.stroke();
     }
-    ctx.fillStyle = "#1d4ed8";
+    ctx.fillStyle = primary;
     for (let d = 0; d < 4; d++) { ctx.beginPath(); ctx.ellipse(px + d * 14 + 7, py + size * 0.36, 9, size * 0.36, 0, 0, Math.PI * 2); ctx.fill(); }
-    ctx.fillStyle = "rgba(255,255,255,0.25)";
+    ctx.fillStyle = "rgba(255,255,255,0.28)";
     [[0.82, 0.16, 14], [0.88, 0.24, 9], [0.76, 0.22, 7]].forEach(([rx, ry, r]) => { ctx.beginPath(); ctx.arc(px + size * rx, py + size * ry, r, 0, Math.PI * 2); ctx.fill(); });
   } else if (style === 'waterfall_garden') {
     const sky = ctx.createLinearGradient(px, py, px, py + size * 0.65);
-    sky.addColorStop(0, "#38bdf8"); sky.addColorStop(1, "#bae6fd");
+    sky.addColorStop(0, accent || "#38bdf8"); sky.addColorStop(1, "#bae6fd");
     ctx.fillStyle = sky; ctx.fillRect(px, py, size, size * 0.65);
-    ctx.fillStyle = "#15803d"; ctx.beginPath(); ctx.arc(px + size * 0.2, py + size * 0.48, size * 0.26, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = primary; ctx.beginPath(); ctx.arc(px + size * 0.2, py + size * 0.48, size * 0.26, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(px + size * 0.82, py + size * 0.48, size * 0.26, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#e0f2fe"; ctx.fillRect(px + size * 0.36, py + size * 0.25, size * 0.28, size * 0.42);
     ctx.fillStyle = "#16a34a"; ctx.fillRect(px, py + size * 0.65, size, size * 0.35);
@@ -286,10 +317,10 @@ function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
     }
   } else if (style === 'moonlight_lawn') {
     const night = ctx.createLinearGradient(px, py, px, py + size * 0.68);
-    night.addColorStop(0, "#0f172a"); night.addColorStop(1, "#1d4ed8");
+    night.addColorStop(0, accent || "#0f172a"); night.addColorStop(1, primary);
     ctx.fillStyle = night; ctx.fillRect(px, py, size, size * 0.68);
     ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(px + size * 0.22, py + size * 0.2, 18, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#132347"; ctx.beginPath(); ctx.arc(px + size * 0.25, py + size * 0.18, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = accent || "#132347"; ctx.beginPath(); ctx.arc(px + size * 0.25, py + size * 0.18, 15, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#15803d"; ctx.fillRect(px, py + size * 0.68, size, size * 0.32);
     for (let i = 0; i < 22; i++) {
       ctx.fillStyle = i % 2 === 0 ? "#facc15" : "#fb923c";
@@ -298,11 +329,11 @@ function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
   } else if (style === 'neon_ring') {
     ctx.fillStyle = "#1c1917"; ctx.fillRect(px, py, size, size);
     ctx.fillStyle = "#451a03"; ctx.fillRect(px, py + size * 0.72, size, size * 0.28);
-    ctx.strokeStyle = "#fde047"; ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 14; ctx.lineWidth = 4;
+    ctx.strokeStyle = "#fde047"; ctx.shadowColor = accent || "#f59e0b"; ctx.shadowBlur = 14; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(px + size / 2, py + size * 0.45, size * 0.34, 0, Math.PI * 2); ctx.stroke();
     ctx.shadowBlur = 0;
   } else if (style === 'brick_lantern') {
-    ctx.fillStyle = "#1e293b"; ctx.fillRect(px, py, size, size);
+    ctx.fillStyle = accent || "#1e293b"; ctx.fillRect(px, py, size, size);
     ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5;
     for (let y = py; y < py + size * 0.75; y += 16) { ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px + size, y); ctx.stroke(); }
     ctx.fillStyle = "#334155"; ctx.fillRect(px, py + size * 0.75, size, size * 0.25);
@@ -312,12 +343,19 @@ function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
     });
   } else if (style === 'dslr_bokeh') {
     const bGrad = ctx.createLinearGradient(px, py, px + size, py + size);
-    bGrad.addColorStop(0, "#0284c7"); bGrad.addColorStop(0.5, "#db2777"); bGrad.addColorStop(1, "#7c3aed");
+    bGrad.addColorStop(0, primary); bGrad.addColorStop(0.5, accent || "#db2777"); bGrad.addColorStop(1, "#7c3aed");
     ctx.fillStyle = bGrad; ctx.fillRect(px, py, size, size);
     for (let i = 0; i < 24; i++) {
       ctx.fillStyle = "rgba(255,255,255,0.22)";
       ctx.beginPath(); ctx.arc(px + ((i * 59) % size), py + ((i * 83) % size), 10 + (i % 4) * 5, 0, Math.PI * 2); ctx.fill();
     }
+  } else if (style === 'heart_bridge') {
+    const sky = ctx.createLinearGradient(px, py, px, py + size * 0.7);
+    sky.addColorStop(0, accent || "#0284c7"); sky.addColorStop(1, "#bae6fd");
+    ctx.fillStyle = sky; ctx.fillRect(px, py, size, size * 0.7);
+    ctx.fillStyle = "#78350f"; ctx.fillRect(px, py + size * 0.7, size, size * 0.3);
+    ctx.strokeStyle = primary; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(px + size * 0.38, py + size * 0.38, size * 0.16, Math.PI, 0); ctx.arc(px + size * 0.62, py + size * 0.38, size * 0.16, Math.PI, 0); ctx.stroke();
   } else {
     const grad = ctx.createRadialGradient(px + size / 2, py + size * 0.45, 20, px + size / 2, py + size / 2, size * 0.75);
     grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.55, bg); grad.addColorStop(1, primary);
@@ -392,7 +430,7 @@ function drawPreview(withWatermark) {
     const px = 80, py = 76, size = 300;
     ctx.save();
     if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
-    drawStudioBackdrop(ctx, px, py, size, tpl.style, tpl.primary, tpl.bg);
+    drawStudioBackdrop(ctx, px, py, size, tpl.style, tpl.primary, tpl.bg, tpl.accent);
     if (userPhoto) {
       if (aiPhotoEnhance) ctx.filter = "contrast(1.12) brightness(1.07) saturate(1.15)";
       ctx.drawImage(userPhoto, px, py, size, size);
@@ -449,7 +487,7 @@ function drawPreview(withWatermark) {
     ctx.save();
     const px = canvas.width - 114, py = 70, size = 84;
     if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
-    drawStudioBackdrop(ctx, px, py, size, tpl.motif !== 'none' ? 'floral_curtain' : 'blue_tile_room', tpl.primary, tpl.bg);
+    drawStudioBackdrop(ctx, px, py, size, tpl.motif !== 'none' ? 'floral_curtain' : 'blue_tile_room', tpl.primary, tpl.bg, tpl.primary);
     if (aiPhotoEnhance) ctx.filter = "contrast(1.12) brightness(1.07) saturate(1.14)";
     ctx.drawImage(userPhoto, px, py, size, size); ctx.restore();
     ctx.strokeStyle = tpl.primary; ctx.lineWidth = 2;
