@@ -7,13 +7,13 @@
   document.head.appendChild(s2);
 })();
 
-let lang = 'en', currentMode = 'free', currentTplIndex = 0, photoShape = 'square', aiPhotoEnhance = false;
+let lang = 'en', currentMode = 'free', currentTplIndex = 0, photoShape = 'square', aiPhotoEnhance = true;
 let userPhoto = null, userPhotoDataUrl = null, savedCustomerMobile = '', isPaidUnlocked = false, drawTimer = null;
 const ADMIN_PIN = '8434';
 
 const i18n = {
-  en: { lblName: "Full Name", lblSub: "Subtitle / Father's Name / Gotra", lblContact: "Mobile & Email", lblAddress: "Full Address", lblExp: "Work Experience / Occupation", lblExpPlace: "Work Place / Company / Posting City", lblPhoto: "Upload Photo & AI HD Clear / Shape" },
-  hi: { lblName: "पूरा नाम (Full Name)", lblSub: "पिता का नाम / पद / गोत्र", lblContact: "मोबाइल नंबर और ईमेल", lblAddress: "पूरा पता (गाँव/मोहल्ला, जिला, राज्य)", lblExp: "कार्य अनुभव / नौकरी या व्यवसाय", lblExpPlace: "कार्य स्थल / ऑफिस / शहर का नाम", lblPhoto: "फोटो अपलोड करें व AI से साफ़ (HD) करें" }
+  en: { lblName: "Full Name", lblSub: "Subtitle / Father's Name / Gotra", lblContact: "Mobile & Email", lblAddress: "Full Address", lblExp: "Work Experience / Occupation", lblExpPlace: "Work Place / Company / Posting City", lblPhoto: "Upload Photo (Auto AI Studio Cutout & HD)" },
+  hi: { lblName: "पूरा नाम (Full Name)", lblSub: "पिता का नाम / पद / गोत्र", lblContact: "मोबाइल नंबर और ईमेल", lblAddress: "पूरा पता (गाँव/मोहल्ला, जिला, राज्य)", lblExp: "कार्य अनुभव / नौकरी या व्यवसाय", lblExpPlace: "कार्य स्थल / ऑफिस / शहर का नाम", lblPhoto: "फोटो अपलोड करें (AI स्टूडियो बैकग्राउंड व HD)" }
 };
 
 function setLang(l, btn) {
@@ -29,7 +29,7 @@ function buildTemplates(count, palettes, layouts, prices, motif) {
   const out = [];
   for (let i = 0; i < count; i++) {
     const p = palettes[i % palettes.length], layout = layouts[i % layouts.length], price = prices[i % prices.length];
-    out.push({ name: `#${i + 1} ${p.label}`, primary: p.primary, bg: p.bg, layout, price, motif, border: price >= 30 ? 9 : price >= 20 ? 6 : price > 0 ? 3 : 1 });
+    out.push({ name: `#${i + 1} ${p.label}`, primary: p.primary, bg: p.bg, style: p.style || 'solid', layout, price, motif, border: price >= 30 ? 9 : price >= 20 ? 6 : price > 0 ? 3 : 1 });
   }
   return out;
 }
@@ -62,6 +62,21 @@ const muslimGirlPalettes = [
   { label: "Saffron Pearl", primary: "#b45309", bg: "#fffbeb" }
 ];
 
+const studioBackdrops = [
+  { label: "Floral Pink Curtain", primary: "#9f1239", bg: "#fce7f3", style: "floral_curtain" },
+  { label: "Royal Palace Arch", primary: "#92400e", bg: "#fef3c7", style: "palace_arch" },
+  { label: "Golden Bokeh Lights", primary: "#b45309", bg: "#451a03", style: "bokeh_gold" },
+  { label: "Indoor Luxury Drape", primary: "#881337", bg: "#ffe4e6", style: "luxury_drape" },
+  { label: "Garden Floral Arch", primary: "#065f46", bg: "#d1fae5", style: "garden_arch" },
+  { label: "Warm Terracotta Studio", primary: "#9a3412", bg: "#ffedd5", style: "studio_gradient" },
+  { label: "Royal Maroon Frame", primary: "#9f1239", bg: "#fffbeb", style: "luxury_drape" },
+  { label: "Emerald Nikah Studio", primary: "#065f46", bg: "#ecfdf5", style: "palace_arch" },
+  { label: "Soft Cream Portrait", primary: "#78350f", bg: "#fefce8", style: "bokeh_gold" },
+  { label: "Studio Blue BG", primary: "#1d4ed8", bg: "#dbeafe", style: "studio_gradient" },
+  { label: "Classic Grey Studio", primary: "#334155", bg: "#e2e8f0", style: "studio_gradient" },
+  { label: "Clean White Passport", primary: "#0f172a", bg: "#ffffff", style: "solid" }
+];
+
 const templatesByMode = {
   free: buildTemplates(4, [{ label: "Plain B&W", primary: "#111827", bg: "#ffffff" }, { label: "Clean Slate", primary: "#334155", bg: "#ffffff" }, { label: "Simple Line", primary: "#1f2937", bg: "#f8fafc" }, { label: "Classic Box", primary: "#0f172a", bg: "#ffffff" }], ["plain"], [0], "none"),
   job: buildTemplates(45, jobPalettes, ["sidebar", "banner", "double", "classic"], [10, 15, 15, 20, 20], "none"),
@@ -70,7 +85,7 @@ const templatesByMode = {
   hgirl: buildTemplates(25, hinduGirlPalettes, ["royal", "double"], [20, 25, 30, 35], "hindu"),
   mboy: buildTemplates(15, muslimBoyPalettes, ["royal", "double"], [20, 25, 30, 35], "muslim"),
   mgirl: buildTemplates(15, muslimGirlPalettes, ["royal", "double"], [20, 25, 30, 35], "muslim"),
-  photo: buildTemplates(6, [{ label: "Studio Blue BG", primary: "#1d4ed8", bg: "#dbeafe" }, { label: "Royal Maroon Frame", primary: "#9f1239", bg: "#fffbeb" }, { label: "Emerald Nikah Frame", primary: "#065f46", bg: "#ecfdf5" }, { label: "Golden Floral Frame", primary: "#b45309", bg: "#fef3c7" }, { label: "Soft Cream Portrait", primary: "#78350f", bg: "#fefce8" }, { label: "Clean White Passport", primary: "#334155", bg: "#ffffff" }], ["portrait"], [15], "portrait")
+  photo: buildTemplates(12, studioBackdrops, ["portrait"], [15, 20], "portrait")
 };
 
 const modeConfigs = {
@@ -109,7 +124,7 @@ const modeConfigs = {
     sample: { name: "Ayesha Parveen", sub: "DOB: 15-07-2001 | Height: 5'4\" | Maslak: Sunni", contact: "Father Mobile: +91 9709012345", address: "Sabzibagh, Patna, Bihar", exp: "School Teacher / Homemaker", exp_place: "Patna, Bihar", f_1: "Complexion: Fair | Namazi, Quran Sharif Complete | Cooking & Stitching", f_2: "M.A. English & B.Ed (Patna Women's College)", f_3: "Father: Businessman | Mother: Homemaker | 1 Elder Brother (Engineer), 1 Younger Sister", f_4: "Nanihal: Gaya | Seeking deendar, well-educated & caring family" },
     fields: [{ id: "f_1", label: "Maslak, Deen, Height & Skills", placeholder: "Sunni | Quran | Homemaking" }, { id: "f_2", label: "Education & Qualifications", placeholder: "M.A. / B.Ed / Graduation" }, { id: "f_3", label: "Family Details (Walid, Walida, Siblings)", placeholder: "Father, Mother & Siblings" }, { id: "f_4", label: "Nanihal & Partner Expectations", placeholder: "Nanihal & expectations" }]
   },
-  photo: { enHeader: "AI HD MARRIAGE PORTRAIT STUDIO", hiHeader: "AI HD विवाह फोटो स्टूडियो", sample: { name: "Rohan Kumar Singh", sub: "B.Tech • Patna, Bihar", contact: "", address: "", exp: "", exp_place: "", f_1: "", f_2: "", f_3: "", f_4: "" }, fields: [] }
+  photo: { enHeader: "AI HD MARRIAGE STUDIO PORTRAIT", hiHeader: "AI HD विवाह स्टूडियो फोटो", sample: { name: "Ananya Kumari", sub: "M.Com • Patna, Bihar", contact: "", address: "", exp: "", exp_place: "", f_1: "", f_2: "", f_3: "", f_4: "" }, fields: [] }
 };
 
 function getCurrentPricePaise() { const tpl = templatesByMode[currentMode][currentTplIndex]; return (tpl ? tpl.price : 15) * 100; }
@@ -192,12 +207,26 @@ async function loadDraftByMobile() {
   if (data.photo) {
     userPhotoDataUrl = data.photo;
     const img = new Image();
-    img.onload = function() { const c = document.createElement('canvas'); c.width = 300; c.height = 300; c.getContext('2d').drawImage(img, 0, 0, 300, 300); userPhoto = c; drawPreview(!isPaidUnlocked && currentMode !== 'free'); };
+    img.onload = function() { const c = document.createElement('canvas'); c.width = 360; c.height = 360; c.getContext('2d').drawImage(img, 0, 0, 360, 360); userPhoto = c; drawPreview(!isPaidUnlocked && currentMode !== 'free'); };
     img.src = data.photo;
   }
   if (data.paid) activateUnlockedUI("Unlocked! Download clean PDF or JPG below:");
   else { updateActionButtons(); drawPreview(!isPaidUnlocked && currentMode !== 'free'); }
   alert(`Draft loaded for ${cleanMob} (${hrsLeft} hrs left before auto-delete).`);
+}
+
+function removePlainBackground(canvas) {
+  const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height, imgData = ctx.getImageData(0, 0, w, h), d = imgData.data;
+  const corners = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[Math.floor(w/2),0]];
+  let br = 0, bg = 0, bb = 0;
+  corners.forEach(([x,y]) => { const idx = (y * w + x) * 4; br += d[idx]; bg += d[idx+1]; bb += d[idx+2]; });
+  br /= corners.length; bg /= corners.length; bb /= corners.length;
+  for (let i = 0; i < d.length; i += 4) {
+    const dist = Math.hypot(d[i] - br, d[i+1] - bg, d[i+2] - bb);
+    if (dist < 44) d[i+3] = 0;
+    else if (dist < 62) d[i+3] = Math.round(((dist - 44) / 18) * 255);
+  }
+  ctx.putImageData(imgData, 0, 0);
 }
 
 function handlePhoto(e) {
@@ -206,10 +235,68 @@ function handlePhoto(e) {
   const reader = new FileReader();
   reader.onload = function(ev) {
     const img = new Image();
-    img.onload = function() { const c = document.createElement('canvas'); c.width = 300; c.height = 300; c.getContext('2d').drawImage(img, 0, 0, 300, 300); userPhoto = c; userPhotoDataUrl = c.toDataURL('image/jpeg', 0.78); drawPreview(!isPaidUnlocked && currentMode !== 'free'); };
+    img.onload = function() {
+      const c = document.createElement('canvas');
+      c.width = 360; c.height = 360;
+      c.getContext('2d').drawImage(img, 0, 0, 360, 360);
+      removePlainBackground(c);
+      userPhoto = c;
+      userPhotoDataUrl = c.toDataURL('image/png');
+      drawPreview(!isPaidUnlocked && currentMode !== 'free');
+    };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
+}
+
+function drawStudioBackdrop(ctx, px, py, size, style, primary, bg) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(px, py, size, size);
+  ctx.clip();
+
+  const grad = ctx.createRadialGradient(px + size / 2, py + size * 0.45, 20, px + size / 2, py + size / 2, size * 0.75);
+  grad.addColorStop(0, "#ffffff");
+  grad.addColorStop(0.55, bg);
+  grad.addColorStop(1, primary);
+  ctx.fillStyle = grad;
+  ctx.fillRect(px, py, size, size);
+
+  if (style === 'floral_curtain' || style === 'luxury_drape') {
+    ctx.fillStyle = primary + "33";
+    for (let x = px; x < px + size; x += 24) {
+      ctx.beginPath(); ctx.ellipse(x + 12, py + size / 2, 14, size * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    const petals = ["#f43f5e", "#fb7185", "#fda4af", "#f59e0b", "#fef08a"];
+    for (let i = 0; i < 42; i++) {
+      const angle = (i / 42) * Math.PI;
+      const rx = px + size / 2 - Math.cos(angle) * (size * 0.46);
+      const ry = py + size * 0.42 - Math.sin(angle) * (size * 0.36);
+      ctx.fillStyle = petals[i % petals.length] + "cc";
+      ctx.beginPath(); ctx.arc(rx, ry, 10 + (i % 4) * 3, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (style === 'palace_arch' || style === 'garden_arch') {
+    ctx.strokeStyle = primary + "66";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(px + size / 2, py + size * 0.48, size * 0.38, Math.PI, 0);
+    ctx.lineTo(px + size * 0.88, py + size);
+    ctx.moveTo(px + size * 0.12, py + size * 0.48);
+    ctx.lineTo(px + size * 0.12, py + size);
+    ctx.stroke();
+    ctx.fillStyle = style === 'garden_arch' ? "#10b98188" : "#f59e0b88";
+    for (let i = 0; i < 28; i++) {
+      const a = Math.PI + (i / 27) * Math.PI;
+      ctx.beginPath(); ctx.arc(px + size / 2 + Math.cos(a) * size * 0.38, py + size * 0.48 + Math.sin(a) * size * 0.38, 9, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (style === 'bokeh_gold') {
+    for (let i = 0; i < 30; i++) {
+      const bx = px + ((i * 53) % size), by = py + ((i * 79) % size), br = 8 + (i % 5) * 4;
+      ctx.fillStyle = "rgba(253, 224, 71, 0.28)";
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.restore();
 }
 
 function startVoice() {
@@ -264,21 +351,26 @@ function drawPreview(withWatermark) {
   if (currentMode === 'photo') {
     ctx.strokeStyle = tpl.primary; ctx.lineWidth = 10; ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
     ctx.fillStyle = tpl.primary; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText(headerTitle, canvas.width / 2, 48);
-    const px = 90, py = 85, size = 280;
+    const px = 80, py = 76, size = 300;
+    ctx.save();
+    if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
+    drawStudioBackdrop(ctx, px, py, size, tpl.style, tpl.primary, tpl.bg);
     if (userPhoto) {
-      ctx.save();
       if (aiPhotoEnhance) ctx.filter = "contrast(1.12) brightness(1.07) saturate(1.15)";
-      if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
-      ctx.drawImage(userPhoto, px, py, size, size); ctx.restore();
+      ctx.drawImage(userPhoto, px, py, size, size);
     } else {
-      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(px, py, size, size); ctx.fillStyle = "#334155"; ctx.font = "bold 14px sans-serif";
-      ctx.fillText("Upload Photo Above for AI HD Marriage Portrait", canvas.width / 2, py + 140);
+      ctx.fillStyle = "#1e293b"; ctx.font = "bold 14px sans-serif";
+      ctx.fillText("Upload Photo Above for AI Studio Cutout", canvas.width / 2, py + 150);
     }
-    ctx.fillStyle = tpl.primary; ctx.font = "bold 20px sans-serif"; ctx.fillText(document.getElementById('f_name').value || "YOUR FULL NAME", canvas.width / 2, 415);
-    ctx.font = "14px sans-serif"; ctx.fillStyle = "#334155"; ctx.fillText(document.getElementById('f_sub').value || "Marriage Portrait • ResumeWala.in", canvas.width / 2, 442);
+    ctx.restore();
+    ctx.strokeStyle = tpl.primary; ctx.lineWidth = 3;
+    if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.stroke(); }
+    else { ctx.strokeRect(px, py, size, size); }
+    ctx.fillStyle = tpl.primary; ctx.font = "bold 20px sans-serif"; ctx.fillText(document.getElementById('f_name').value || "STUDIO MARRIAGE PORTRAIT", canvas.width / 2, 420);
+    ctx.font = "14px sans-serif"; ctx.fillStyle = "#334155"; ctx.fillText(tpl.name + " • ResumeWala.in", canvas.width / 2, 446);
     if (withWatermark) {
       ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(-Math.PI / 5); ctx.fillStyle = "rgba(220, 38, 38, 0.30)"; ctx.font = "bold 22px sans-serif";
-      for (let wy = -260; wy <= 260; wy += 68) ctx.fillText("AI PHOTO PREVIEW • UNLOCK HD", 0, wy);
+      for (let wy = -260; wy <= 260; wy += 68) ctx.fillText("AI STUDIO PREVIEW • UNLOCK HD", 0, wy);
       ctx.restore();
     }
     return;
@@ -300,7 +392,8 @@ function drawPreview(withWatermark) {
       ctx.fillStyle = "#111827"; ctx.font = "bold 11.5px sans-serif"; ctx.fillText(f.label.toUpperCase(), 28, y);
       ctx.beginPath(); ctx.moveTo(28, y + 4); ctx.lineTo(canvas.width - 28, y + 4); ctx.strokeStyle = "#d1d5db"; ctx.stroke();
       y += 19; ctx.fillStyle = "#1f2937"; ctx.font = "12px sans-serif";
-      y = wrapText(ctx, document.getElementById(f.id)?.value || f.placeholder, 28, y, canvas.width - 56, 16) + 15;
+      const val = document.getElementById(f.id) ? document.getElementById(f.id).value : '';
+      y = wrapText(ctx, val || f.placeholder, 28, y, canvas.width - 56, 16) + 15;
     });
     ctx.fillStyle = "#9ca3af"; ctx.font = "10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("Generated Free at ResumeWala.in", canvas.width / 2, canvas.height - 26);
     return;
@@ -316,9 +409,10 @@ function drawPreview(withWatermark) {
 
   if (userPhoto) {
     ctx.save();
-    if (aiPhotoEnhance) ctx.filter = "contrast(1.12) brightness(1.07) saturate(1.14)";
     const px = canvas.width - 114, py = 70, size = 84;
     if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip(); }
+    drawStudioBackdrop(ctx, px, py, size, tpl.motif !== 'none' ? 'floral_curtain' : 'studio_gradient', tpl.primary, tpl.bg);
+    if (aiPhotoEnhance) ctx.filter = "contrast(1.12) brightness(1.07) saturate(1.14)";
     ctx.drawImage(userPhoto, px, py, size, size); ctx.restore();
     ctx.strokeStyle = tpl.primary; ctx.lineWidth = 2;
     if (photoShape === 'circle') { ctx.beginPath(); ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2); ctx.stroke(); }
