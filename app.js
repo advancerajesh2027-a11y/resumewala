@@ -1,3 +1,12 @@
+(function loadExternalLibs() {
+  const s1 = document.createElement('script');
+  s1.src = 'https://razorpay.com';
+  document.head.appendChild(s1);
+  const s2 = document.createElement('script');
+  s2.src = 'https://cloudflare.com';
+  document.head.appendChild(s2);
+})();
+
 let lang = 'en', currentMode = 'free', currentTplIndex = 0, photoShape = 'square', aiPhotoEnhance = false;
 let userPhoto = null, userPhotoDataUrl = null, savedCustomerMobile = '', isPaidUnlocked = false, drawTimer = null;
 const ADMIN_PIN = '8434';
@@ -332,7 +341,8 @@ function drawPreview(withWatermark) {
   cfg.fields.forEach(f => {
     ctx.fillStyle = tpl.primary; ctx.font = "bold 11.5px sans-serif"; ctx.fillText("▸ " + f.label.toUpperCase(), leftX, y);
     y += 16; ctx.fillStyle = "#1e293b"; ctx.font = "12px sans-serif";
-    y = wrapText(ctx, document.getElementById(f.id)?.value || f.placeholder, leftX + 6, y, contentW - 8, 16) + 14;
+    const val = document.getElementById(f.id) ? document.getElementById(f.id).value : '';
+    y = wrapText(ctx, val || f.placeholder, leftX + 6, y, contentW - 8, 16) + 14;
   });
 
   if (withWatermark) {
@@ -345,6 +355,7 @@ function drawPreview(withWatermark) {
 
 async function unlockCleanFiles() {
   if (isPaidUnlocked) { activateUnlockedUI("Admin Free Mode Active — Unlimited clean PDF & JPG downloads:"); return; }
+  if (!window.Razorpay) return alert("Payment gateway is still loading—please try again in 2 seconds.");
   const orderRes = await fetch('/api/process', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'create_order', amount: getCurrentPricePaise() }) });
   const order = await orderRes.json();
   const prefillPhone = savedCustomerMobile || (document.getElementById('f_contact').value.replace(/\D/g, '').slice(-10));
@@ -376,6 +387,16 @@ function downloadCleanPDF() {
     link.href = imgData;
     link.click();
   }
+}
+
+function downloadCleanJPG() {
+  drawPreview(false);
+  const canvas = document.getElementById('previewCanvas');
+  const link = document.createElement('a');
+  link.download = `${currentMode}-ResumeWala.jpg`;
+  link.href = canvas.toDataURL('image/jpeg', 0.96);
+  link.click();
+}
 
 const params = new URLSearchParams(window.location.search), urlMode = params.get('mode'), activeMode = modeConfigs[urlMode] ? urlMode : 'free';
 setMode(activeMode, document.querySelector(`.mode-${activeMode}`));
