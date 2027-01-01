@@ -71,7 +71,7 @@
 </head>
 <body oncontextmenu="return false;">
 <header>
-  <h1>🇮🇳 ResumeWala.in</h1>
+  <h1>ResumeWala.in</h1>
   <p>Hindi &amp; English — Free Simple Resume, 165+ Job/Sarkari CV, Hindu &amp; Muslim Marriage Biodata + AI Photo Studio</p>
 </header>
 <div class="container">
@@ -81,32 +81,32 @@
       <button type="button" class="lang-btn" onclick="setLang('hi', this)">हिन्दी (Hindi)</button>
     </div>
     <div class="draft-actions">
-      <button class="btn-sm btn-sample" onclick="loadSampleData()">✨ Fill Sample</button>
-      <button class="btn-sm btn-save" onclick="saveDraftByMobile()">💾 Save (24 Hrs)</button>
-      <button class="btn-sm btn-load" onclick="loadDraftByMobile()">📱 Mobile Login</button>
+      <button class="btn-sm btn-sample" onclick="loadSampleData()">Fill Sample</button>
+      <button class="btn-sm btn-save" onclick="saveDraftByMobile()">Save (24 Hrs)</button>
+      <button class="btn-sm btn-load" onclick="loadDraftByMobile()">Mobile Login</button>
     </div>
   </div>
   <div class="trust-banner">
-    🛡️ <strong>100% Private &amp; Legal:</strong> Only your 10-digit mobile number can open your saved draft. No one else can access or use your data. Your resume &amp; photo are <strong>automatically and permanently deleted from our server after 24 hours</strong>.
+    <strong>100% Private &amp; Legal:</strong> Only your 10-digit mobile number can open your saved draft. No one else can access or use your data. Your resume &amp; photo are <strong>automatically and permanently deleted from our server after 24 hours</strong>.
   </div>
   <div class="modes">
-    <button class="mode-btn mode-free active" onclick="setMode('free', this)">🆓 Free Simple<small>4 Free Formats</small></button>
-    <button class="mode-btn mode-job" onclick="setMode('job', this)">💼 Job Resume<small>45 Designs • ₹10–₹20</small></button>
-    <button class="mode-btn mode-cv" onclick="setMode('cv', this)">🏛️ Sarkari / Bank<small>40 Designs • ₹15–₹25</small></button>
-    <button class="mode-btn mode-hboy" onclick="setMode('hboy', this)">🤵 Hindu Boy<small>25 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-hgirl" onclick="setMode('hgirl', this)">👰 Hindu Girl<small>25 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-mboy" onclick="setMode('mboy', this)">☪️ Muslim Boy<small>15 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-mgirl" onclick="setMode('mgirl', this)">🌙 Muslim Girl<small>15 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-photo" onclick="setMode('photo', this)">📸 AI Photo HD<small>Marriage Portrait • ₹15</small></button>
+    <button class="mode-btn mode-free active" onclick="setMode('free', this)">Free Simple<small>4 Free Formats</small></button>
+    <button class="mode-btn mode-job" onclick="setMode('job', this)">Job Resume<small>45 Designs</small></button>
+    <button class="mode-btn mode-cv" onclick="setMode('cv', this)">Sarkari / Bank<small>40 Designs</small></button>
+    <button class="mode-btn mode-hboy" onclick="setMode('hboy', this)">Hindu Boy<small>25 Designs</small></button>
+    <button class="mode-btn mode-hgirl" onclick="setMode('hgirl', this)">Hindu Girl<small>25 Designs</small></button>
+    <button class="mode-btn mode-mboy" onclick="setMode('mboy', this)">Muslim Boy<small>15 Designs</small></button>
+    <button class="mode-btn mode-mgirl" onclick="setMode('mgirl', this)">Muslim Girl<small>15 Designs</small></button>
+    <button class="mode-btn mode-photo" onclick="setMode('photo', this)">AI Photo HD<small>Marriage Portrait</small></button>
   </div>
   <div class="grid">
     <div class="card">
       <div class="tpl-box">
-        <div class="tpl-title"><span>🎨 Select Design Template</span><span id="tplBadge" style="color:#4f46e5;">#1 Plain B&amp;W (FREE)</span></div>
+        <div class="tpl-title"><span>Select Design Template</span><span id="tplBadge" style="color:#4f46e5;">#1 Plain B&amp;W (FREE)</span></div>
         <div id="templateGrid" class="tpl-grid"></div>
       </div>
       <div id="voiceBox" class="mic-box">
-        <button id="micBtn" class="mic-btn" onclick="startVoice()">🎤 Bol Kar AI Se Bharein (Hindi / English)</button>
+        <button id="micBtn" class="mic-btn" onclick="startVoice()">Bol Kar AI Se Bharein (Hindi / English)</button>
         <p id="voiceStatus" style="font-size:0.76rem; margin:4px 0 0; color:#78350f;">Speak naturally or click "Fill Sample" above to edit any field!</p>
       </div>
       <div id="photoSection">
@@ -115,7 +115,7 @@
           <input type="file" accept="image/*" onchange="handlePhoto(event)" style="flex:1; min-width:160px;" />
           <button type="button" class="tool-btn active" onclick="setPhotoShape('square', this)">Square</button>
           <button type="button" class="tool-btn" onclick="setPhotoShape('circle', this)">Circle</button>
-          <button type="button" class="tool-btn tool-ai" onclick="togglePhotoEnhance(this)">✨ AI HD Clear &amp; Glow</button>
+          <button type="button" class="tool-btn tool-ai" onclick="togglePhotoEnhance(this)">AI HD Clear &amp; Glow</button>
         </div>
       </div>
       <div id="formFieldsWrap">
@@ -135,14 +135,14 @@
       </div>
     </div>
     <div class="card">
-      <h3 id="previewTitle" style="margin:0 0 9px; text-align:center; font-size:1rem;">🆓 Free Simple Resume (Instant ₹0 PDF)</h3>
+      <h3 id="previewTitle" style="margin:0 0 9px; text-align:center; font-size:1rem;">Free Simple Resume (Instant ₹0 PDF)</h3>
       <div class="preview-wrap"><canvas id="previewCanvas" width="460" height="650"></canvas></div>
-      <button id="freeDlBtn" class="free-dl-btn" onclick="downloadCleanPDF()">📄 Download Free Simple PDF (₹0 • Instant)</button>
-      <button id="unlockBtn" class="unlock-btn" onclick="unlockCleanFiles()">✨ Unlock &amp; Download Clean HD PDF + JPG</button>
+      <button id="freeDlBtn" class="free-dl-btn" onclick="downloadCleanPDF()">Download Free Simple PDF (Instant)</button>
+      <button id="unlockBtn" class="unlock-btn" onclick="unlockCleanFiles()">Unlock &amp; Download Clean HD PDF + JPG</button>
       <p id="unlockHint" style="text-align:center; font-size:0.76rem; color:#475569; margin:7px 0 0;">Watermark-free A4 PDF &amp; WhatsApp-ready HD JPG • Select any designer template above</p>
       <div id="downloadGroup" class="dl-group">
-        <button class="dl-btn dl-pdf" onclick="downloadCleanPDF()">📄 Download Clean PDF</button>
-        <button class="dl-btn dl-jpg" onclick="downloadCleanJPG()">🖼️ Download Clean JPG</button>
+        <button class="dl-btn dl-pdf" onclick="downloadCleanPDF()">Download Clean PDF</button>
+        <button class="dl-btn dl-jpg" onclick="downloadCleanJPG()">Download Clean JPG</button>
       </div>
     </div>
   </div>
@@ -152,7 +152,7 @@
   <a onclick="alert('Privacy & Legal Policy: Only your registered 10-digit mobile number can open your saved draft. No one else can view or operate your resume, and all saved data is automatically deleted from our server after 24 hours.')">Privacy Policy</a> |
   <a onclick="alert('No Refund Policy: Instant digital downloads are non-refundable once unlocked.')">Refund Policy</a> |
   <a onclick="alert('Support Email: help@resumewala.in')">Contact Us</a> |
-  <a onclick="adminFreeUnlock()" style="color:#94a3b8;">🔐 Admin</a>
+  <a onclick="adminFreeUnlock()" style="color:#94a3b8;">Admin</a>
 </footer>
 <script src="app.js"></script>
 </body>
