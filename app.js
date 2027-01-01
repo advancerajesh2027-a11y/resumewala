@@ -1,179 +1,3 @@
-I hear you—copy-pasting huge code blocks inside chat keeps splitting and wasting your time! Let's fix this permanently by splitting the project into two tiny, clean files in your GitHub repository (index.html for the clean page structure, and app.js for the templates and logic).
-Because each file is tiny, nothing will ever break or cut off when you copy and paste.
-
-Step 1: Replace index.html in GitHub (Tiny 95-Line File)
-
-1. Go to your advancerajesh2027-a11y / resumewala repository on GitHub, open index.html, and click the pencil Edit icon.
-2. Press Ctrl + A and Backspace to clear it completely.
-3. Copy and paste this short index.html and click Commit changes:
-html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ResumeWala.in — Hindi & English Resume, Sarkari CV, Hindu & Muslim Marriage Biodata Studio</title>
-  <script src="https://razorpay.com"></script>
-  <script src="https://cloudflare.com"></script>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    body { margin: 0; background: #eef2ff; color: #0f172a; padding-bottom: 48px; }
-    header { background: linear-gradient(135deg, #1e1b4b, #6d28d9, #be185d, #d97706); color: white; padding: 18px 14px; text-align: center; box-shadow: 0 4px 16px rgba(30,27,75,0.24); }
-    header h1 { margin: 0; font-size: 1.7rem; }
-    header p { margin: 5px 0 0; font-size: 0.9rem; opacity: 0.96; }
-    .container { max-width: 1140px; margin: 14px auto; padding: 0 12px; }
-    .top-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; background: #fff; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .lang-toggle { display: flex; gap: 4px; background: #e2e8f0; padding: 3px; border-radius: 9px; }
-    .lang-btn { border: none; border-radius: 7px; padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; background: transparent; color: #334155; }
-    .lang-btn.active { background: #4f46e5; color: white; }
-    .draft-actions { display: flex; flex-wrap: wrap; gap: 7px; }
-    .btn-sm { border: none; border-radius: 8px; padding: 7px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .btn-sample { background: #e0e7ff; color: #3730a3; }
-    .btn-save { background: #fef3c7; color: #92400e; }
-    .btn-load { background: #dcfce7; color: #166534; }
-    .trust-banner { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.8rem; text-align: center; font-weight: 600; }
-    .modes { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 14px; }
-    @media (max-width: 960px) { .modes { grid-template-columns: repeat(4, 1fr); } }
-    @media (max-width: 520px) { .modes { grid-template-columns: repeat(2, 1fr); } }
-    .mode-btn { border: 3px solid transparent; border-radius: 12px; padding: 10px 4px; color: white; font-weight: 800; cursor: pointer; text-align: center; font-size: 0.78rem; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
-    .mode-free { background: linear-gradient(135deg, #475569, #1e293b); }
-    .mode-job { background: linear-gradient(135deg, #1d4ed8, #0284c7); }
-    .mode-cv { background: linear-gradient(135deg, #047857, #0d9488); }
-    .mode-hboy { background: linear-gradient(135deg, #b45309, #dc2626); }
-    .mode-hgirl { background: linear-gradient(135deg, #be185d, #9f1239); }
-    .mode-mboy { background: linear-gradient(135deg, #065f46, #047857); }
-    .mode-mgirl { background: linear-gradient(135deg, #0f766e, #115e59); }
-    .mode-photo { background: linear-gradient(135deg, #6d28d9, #4f46e5); }
-    .mode-btn.active { border-color: #facc15; transform: translateY(-2px); }
-    .mode-btn small { display: block; font-size: 0.64rem; font-weight: 600; opacity: 0.92; margin-top: 2px; }
-    .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 16px; }
-    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
-    .card { background: #fff; border-radius: 16px; padding: 15px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-    .tpl-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 12px; }
-    .tpl-title { font-size: 0.78rem; font-weight: 800; color: #334155; margin-bottom: 7px; display: flex; justify-content: space-between; }
-    .tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; max-height: 125px; overflow-y: auto; }
-    .tpl-chip { border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px 3px; font-size: 0.7rem; font-weight: 700; cursor: pointer; text-align: center; background: white; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tpl-chip.active { border-color: #0f172a; color: white; }
-    .mic-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px dashed #d97706; border-radius: 12px; padding: 10px; text-align: center; margin-bottom: 10px; }
-    .mic-btn { background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; border: none; border-radius: 99px; padding: 8px 16px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
-    .mic-btn.listening { background: #16a34a; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; margin: 8px 0 3px; color: #334155; }
-    input, textarea { width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 0.88rem; background: #fff; }
-    input:focus, textarea:focus { outline: none; border-color: #4f46e5; }
-    .photo-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
-    .tool-btn { padding: 6px 9px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .tool-btn.active { background: #4f46e5; color: white; border-color: #4f46e5; }
-    .tool-ai { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
-    .preview-wrap { user-select: none; -webkit-user-select: none; text-align: center; background: #e2e8f0; padding: 10px; border-radius: 12px; }
-    canvas { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
-    .unlock-btn { width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; font-size: 1.02rem; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(79,70,229,0.34); }
-    .free-dl-btn { display: none; width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #16a34a, #15803d); color: white; font-size: 1.02rem; font-weight: 800; cursor: pointer; }
-    .dl-group { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .dl-btn { padding: 13px; border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
-    .dl-pdf { background: linear-gradient(135deg, #16a34a, #15803d); }
-    .dl-jpg { background: linear-gradient(135deg, #0284c7, #0369a1); }
-    footer { text-align: center; margin-top: 28px; font-size: 0.8rem; color: #64748b; }
-    footer a { color: #4f46e5; text-decoration: none; margin: 0 7px; cursor: pointer; }
-    @media print { body { display: none !important; } }
-  </style>
-</head>
-<body oncontextmenu="return false;">
-<header>
-  <h1>🇮🇳 ResumeWala.in</h1>
-  <p>Hindi &amp; English — Free Simple Resume, 165+ Job/Sarkari CV, Hindu &amp; Muslim Marriage Biodata + AI Photo Studio</p>
-</header>
-<div class="container">
-  <div class="top-bar">
-    <div class="lang-toggle">
-      <button type="button" class="lang-btn active" onclick="setLang('en', this)">English</button>
-      <button type="button" class="lang-btn" onclick="setLang('hi', this)">हिन्दी (Hindi)</button>
-    </div>
-    <div class="draft-actions">
-      <button class="btn-sm btn-sample" onclick="loadSampleData()">✨ Fill Sample</button>
-      <button class="btn-sm btn-save" onclick="saveDraftByMobile()">💾 Save (24 Hrs)</button>
-      <button class="btn-sm btn-load" onclick="loadDraftByMobile()">📱 Mobile Login</button>
-    </div>
-  </div>
-  <div class="trust-banner">
-    🛡️ <strong>100% Private &amp; Legal:</strong> Only your 10-digit mobile number can open your saved draft. No one else can access or use your data. Your resume &amp; photo are <strong>automatically and permanently deleted from our server after 24 hours</strong>.
-  </div>
-  <div class="modes">
-    <button class="mode-btn mode-free active" onclick="setMode('free', this)">🆓 Free Simple<small>4 Free Formats</small></button>
-    <button class="mode-btn mode-job" onclick="setMode('job', this)">💼 Job Resume<small>45 Designs • ₹10–₹20</small></button>
-    <button class="mode-btn mode-cv" onclick="setMode('cv', this)">🏛️ Sarkari / Bank<small>40 Designs • ₹15–₹25</small></button>
-    <button class="mode-btn mode-hboy" onclick="setMode('hboy', this)">🤵 Hindu Boy<small>25 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-hgirl" onclick="setMode('hgirl', this)">👰 Hindu Girl<small>25 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-mboy" onclick="setMode('mboy', this)">☪️ Muslim Boy<small>15 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-mgirl" onclick="setMode('mgirl', this)">🌙 Muslim Girl<small>15 Designs • ₹20–₹35</small></button>
-    <button class="mode-btn mode-photo" onclick="setMode('photo', this)">📸 AI Photo HD<small>Marriage Portrait • ₹15</small></button>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <div class="tpl-box">
-        <div class="tpl-title"><span>🎨 Select Design Template</span><span id="tplBadge" style="color:#4f46e5;">#1 Plain B&amp;W (FREE)</span></div>
-        <div id="templateGrid" class="tpl-grid"></div>
-      </div>
-      <div id="voiceBox" class="mic-box">
-        <button id="micBtn" class="mic-btn" onclick="startVoice()">🎤 Bol Kar AI Se Bharein (Hindi / English)</button>
-        <p id="voiceStatus" style="font-size:0.76rem; margin:4px 0 0; color:#78350f;">Speak naturally or click "Fill Sample" above to edit any field!</p>
-      </div>
-      <div id="photoSection">
-        <label id="lblPhoto">Upload Photo &amp; AI Clear / Frame Tools</label>
-        <div class="photo-tools">
-          <input type="file" accept="image/*" onchange="handlePhoto(event)" style="flex:1; min-width:160px;" />
-          <button type="button" class="tool-btn active" onclick="setPhotoShape('square', this)">Square</button>
-          <button type="button" class="tool-btn" onclick="setPhotoShape('circle', this)">Circle</button>
-          <button type="button" class="tool-btn tool-ai" onclick="togglePhotoEnhance(this)">✨ AI HD Clear &amp; Glow</button>
-        </div>
-      </div>
-      <div id="formFieldsWrap">
-        <div class="row-2">
-          <div><label id="lblName">Full Name (Pura Naam)</label><input id="f_name" placeholder="e.g. Rahul Kumar Singh" oninput="onEdit()" /></div>
-          <div><label id="lblSub">Role / Father's Name / Gotra</label><input id="f_sub" placeholder="e.g. B.Com | Computer Operator" oninput="onEdit()" /></div>
-        </div>
-        <div class="row-2">
-          <div><label id="lblContact">Mobile Number &amp; Email</label><input id="f_contact" placeholder="e.g. +91 9876543210 | rahul@email.com" oninput="onEdit()" /></div>
-          <div><label id="lblAddress">Full Address</label><input id="f_address" placeholder="e.g. Boring Road, Patna, Bihar" oninput="onEdit()" /></div>
-        </div>
-        <div class="row-2">
-          <div><label id="lblExp">Experience &amp; Duration</label><input id="f_exp" placeholder="e.g. 2 Years Accounts & Data Entry / Fresher" oninput="onEdit()" /></div>
-          <div><label id="lblExpPlace">Experience Place / Office / City</label><input id="f_exp_place" placeholder="e.g. Patna / Muzaffarpur / Delhi" oninput="onEdit()" /></div>
-        </div>
-        <div id="dynamicFields"></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3 id="previewTitle" style="margin:0 0 9px; text-align:center; font-size:1rem;">🆓 Free Simple Resume (Instant ₹0 PDF)</h3>
-      <div class="preview-wrap"><canvas id="previewCanvas" width="460" height="650"></canvas></div>
-      <button id="freeDlBtn" class="free-dl-btn" onclick="downloadCleanPDF()">📄 Download Free Simple PDF (₹0 • Instant)</button>
-      <button id="unlockBtn" class="unlock-btn" onclick="unlockCleanFiles()">✨ Unlock &amp; Download Clean HD PDF + JPG</button>
-      <p id="unlockHint" style="text-align:center; font-size:0.76rem; color:#475569; margin:7px 0 0;">Watermark-free A4 PDF &amp; WhatsApp-ready HD JPG • Select any designer template above</p>
-      <div id="downloadGroup" class="dl-group">
-        <button class="dl-btn dl-pdf" onclick="downloadCleanPDF()">📄 Download Clean PDF</button>
-        <button class="dl-btn dl-jpg" onclick="downloadCleanJPG()">🖼️ Download Clean JPG</button>
-      </div>
-    </div>
-  </div>
-</div>
-<footer>
-  <a onclick="alert('Terms: Digital PDF & JPG files are generated instantly upon unlocking. We operate legally and protect user privacy.')">Terms</a> |
-  <a onclick="alert('Privacy & Legal Policy: Only your registered 10-digit mobile number can open your saved draft. No one else can view or operate your resume, and all saved data is automatically deleted from our server after 24 hours.')">Privacy Policy</a> |
-  <a onclick="alert('No Refund Policy: Instant digital downloads are non-refundable once unlocked.')">Refund Policy</a> |
-  <a onclick="alert('Support Email: help@resumewala.in')">Contact Us</a> |
-  <a onclick="adminFreeUnlock()" style="color:#94a3b8;">🔐 Admin</a>
-</footer>
-<script src="app.js"></script>
-</body>
-</html>
-Use code with caution.
-
-Step 2: Create app.js in GitHub (Separate Clean File)
-
-1. Back on your main resumewala repository page in GitHub, click Add file → Create new file.
-2. In the "Name your file..." box at the top, type app.js.
-3. Copy and paste this short app.js file into the editor, then click Commit changes:
-javascript
 let lang = 'en', currentMode = 'free', currentTplIndex = 0, photoShape = 'square', aiPhotoEnhance = false;
 let userPhoto = null, userPhotoDataUrl = null, savedCustomerMobile = '', isPaidUnlocked = false, drawTimer = null;
 const ADMIN_PIN = '8434';
@@ -196,7 +20,7 @@ function buildTemplates(count, palettes, layouts, prices, motif) {
   const out = [];
   for (let i = 0; i < count; i++) {
     const p = palettes[i % palettes.length], layout = layouts[i % layouts.length], price = prices[i % prices.length];
-    out.push({ name: `#${i + 1} ${p.label} ${price === 0 ? '(FREE)' : '(₹' + price + ')'}`, primary: p.primary, bg: p.bg, layout, price, motif, border: price >= 30 ? 9 : price >= 20 ? 6 : price > 0 ? 3 : 1 });
+    out.push({ name: `#${i + 1} ${p.label}`, primary: p.primary, bg: p.bg, layout, price, motif, border: price >= 30 ? 9 : price >= 20 ? 6 : price > 0 ? 3 : 1 });
   }
   return out;
 }
@@ -267,12 +91,12 @@ const modeConfigs = {
     fields: [{ id: "f_1", label: "Personal Traits, Rashi, Manglik & Hobbies", placeholder: "Fair | Manglik: No | Hobbies" }, { id: "f_2", label: "Education & Qualifications (शिक्षा)", placeholder: "M.Com / B.Ed / B.Tech" }, { id: "f_3", label: "Family Details (माता-पिता व भाई-बहन)", placeholder: "Father, Mother & Siblings" }, { id: "f_4", label: "Nanihal (मामा पक्ष) & Partner Preference", placeholder: "Nanihal & expectations" }]
   },
   mboy: {
-    enHeader: "☪️ BISMILLAH-IR-RAHMAN-IR-RAHIM • NIKAH BIODATA (GROOM)", hiHeader: "☪️ बिस्मिल्लाहिर्रहमानिर्रहीम • निकाह बायोडाटा (दूल्हा)",
+    enHeader: "☪ BISMILLAH-IR-RAHMAN-IR-RAHIM • NIKAH BIODATA (GROOM)", hiHeader: "☪ बिस्मिल्लाहिर्रहमानिर्रहीम • निकाह बायोडाटा (दूल्हा)",
     sample: { name: "Md. Farhan Alam", sub: "DOB: 10-03-1998 | Height: 5'10\" | Maslak: Sunni", contact: "Father Mobile: +91 9835012345", address: "Phulwari Sharif, Patna, Bihar", exp: "Civil Engineer / Business (10 LPA)", exp_place: "Patna / Dubai", f_1: "Complexion: Fair | Namazi & Deendar | Languages: Urdu, Hindi, English", f_2: "B.Tech Civil Engineering (Aligarh Muslim University)", f_3: "Father: Retired Govt. Officer | Mother: Homemaker | 2 Brothers (1 Doctor, 1 Studying), 1 Sister (Married)", f_4: "Nanihal: Darbhanga | Seeking religious, educated & respectable family" },
     fields: [{ id: "f_1", label: "Maslak, Deen, Height & Complexion", placeholder: "Sunni | Height | Complexion" }, { id: "f_2", label: "Education & Islamic / Modern Studies", placeholder: "Graduation / Engineering / Hafiz" }, { id: "f_3", label: "Family Background (Walid, Walida, Siblings)", placeholder: "Father, Mother, Brothers & Sisters" }, { id: "f_4", label: "Nanihal & Partner Expectations", placeholder: "Nanihal & expectations" }]
   },
   mgirl: {
-    enHeader: "☪️ BISMILLAH-IR-RAHMAN-IR-RAHIM • NIKAH BIODATA (BRIDE)", hiHeader: "☪️ बिस्मिल्लाहिर्रहमानिर्रहीम • निकाह बायोडाटा (दुल्हन)",
+    enHeader: "☪ BISMILLAH-IR-RAHMAN-IR-RAHIM • NIKAH BIODATA (BRIDE)", hiHeader: "☪ बिस्मिल्लाहिर्रहमानिर्रहीम • निकाह बायोडाटा (दुल्हन)",
     sample: { name: "Ayesha Parveen", sub: "DOB: 15-07-2001 | Height: 5'4\" | Maslak: Sunni", contact: "Father Mobile: +91 9709012345", address: "Sabzibagh, Patna, Bihar", exp: "School Teacher / Homemaker", exp_place: "Patna, Bihar", f_1: "Complexion: Fair | Namazi, Quran Sharif Complete | Cooking & Stitching", f_2: "M.A. English & B.Ed (Patna Women's College)", f_3: "Father: Businessman | Mother: Homemaker | 1 Elder Brother (Engineer), 1 Younger Sister", f_4: "Nanihal: Gaya | Seeking deendar, well-educated & caring family" },
     fields: [{ id: "f_1", label: "Maslak, Deen, Height & Skills", placeholder: "Sunni | Quran | Homemaking" }, { id: "f_2", label: "Education & Qualifications", placeholder: "M.A. / B.Ed / Graduation" }, { id: "f_3", label: "Family Details (Walid, Walida, Siblings)", placeholder: "Father, Mother & Siblings" }, { id: "f_4", label: "Nanihal & Partner Expectations", placeholder: "Nanihal & expectations" }]
   },
@@ -284,9 +108,9 @@ function getCurrentPricePaise() { const tpl = templatesByMode[currentMode][curre
 function updateActionButtons() {
   const freeBtn = document.getElementById('freeDlBtn'), unlockBtn = document.getElementById('unlockBtn'), dlGroup = document.getElementById('downloadGroup'), hint = document.getElementById('unlockHint'), title = document.getElementById('previewTitle');
   const tpl = templatesByMode[currentMode][currentTplIndex], isFree = tpl && tpl.price === 0;
-  if (isFree) { freeBtn.style.display = 'block'; unlockBtn.style.display = 'none'; dlGroup.style.display = 'none'; title.innerText = "🆓 Free Simple Resume (Instant ₹0 PDF)"; hint.innerText = "100% Free format • Select any colored designer template above to unlock HD PDF + JPG"; }
-  else if (isPaidUnlocked) { freeBtn.style.display = 'none'; unlockBtn.style.display = 'none'; dlGroup.style.display = 'grid'; title.innerText = "✅ Clean HD Unlocked (Watermark Removed)"; hint.innerText = "✅ Unlocked! Download your clean A4 PDF or WhatsApp-ready HD JPG below:"; }
-  else { freeBtn.style.display = 'none'; unlockBtn.style.display = 'block'; dlGroup.style.display = 'none'; title.innerText = `🔒 Designer Preview (${tpl.name})`; hint.innerText = "Watermark removed immediately after unlock • Includes both A4 PDF & HD JPG"; }
+  if (isFree) { freeBtn.style.display = 'block'; unlockBtn.style.display = 'none'; dlGroup.style.display = 'none'; title.innerText = "Free Simple Resume (Instant ₹0 PDF)"; hint.innerText = "100% Free format • Select any colored designer template above to unlock HD PDF + JPG"; }
+  else if (isPaidUnlocked) { freeBtn.style.display = 'none'; unlockBtn.style.display = 'none'; dlGroup.style.display = 'grid'; title.innerText = "Clean HD Unlocked (Watermark Removed)"; hint.innerText = "Unlocked! Download your clean A4 PDF or WhatsApp-ready HD JPG below:"; }
+  else { freeBtn.style.display = 'none'; unlockBtn.style.display = 'block'; dlGroup.style.display = 'none'; title.innerText = `Designer Preview (${tpl.name})`; hint.innerText = "Watermark removed immediately after unlock • Includes both A4 PDF & HD JPG"; }
 }
 
 function activateUnlockedUI(msg) { isPaidUnlocked = true; drawPreview(false); updateActionButtons(); if (msg) document.getElementById('unlockHint').innerText = msg; }
@@ -294,8 +118,8 @@ function activateUnlockedUI(msg) { isPaidUnlocked = true; drawPreview(false); up
 function adminFreeUnlock() {
   if (isPaidUnlocked) return alert("Admin Free Mode is already active!");
   const pin = prompt("Enter Admin PIN to unlock free PDF & JPG generation:");
-  if (pin === ADMIN_PIN) { activateUnlockedUI("👑 Admin Free Mode Active — Unlimited clean PDF & JPG downloads:"); alert("✅ Admin Free Mode Unlocked! No payment needed."); }
-  else if (pin !== null) { alert("❌ Incorrect Admin PIN."); }
+  if (pin === ADMIN_PIN) { activateUnlockedUI("Admin Free Mode Active — Unlimited clean PDF & JPG downloads:"); alert("Admin Free Mode Unlocked! No payment needed."); }
+  else if (pin !== null) { alert("Incorrect Admin PIN."); }
 }
 
 function setMode(mode, btn) {
@@ -317,10 +141,8 @@ function renderTemplateChips() {
 }
 
 function selectTemplate(idx) { currentTplIndex = idx; renderTemplateChips(); updateActionButtons(); drawPreview(!isPaidUnlocked && templatesByMode[currentMode][currentTplIndex].price > 0); }
-
 function setPhotoShape(shape, btn) { photoShape = shape; document.querySelectorAll('.tool-btn').forEach(b => { if (!b.classList.contains('tool-ai')) b.classList.remove('active'); }); btn.classList.add('active'); drawPreview(!isPaidUnlocked && currentMode !== 'free'); }
-
-function togglePhotoEnhance(btn) { aiPhotoEnhance = !aiPhotoEnhance; btn.classList.toggle('active', aiPhotoEnhance); btn.innerText = aiPhotoEnhance ? "✨ AI HD Clear: ON" : "✨ AI HD Clear & Glow"; drawPreview(!isPaidUnlocked && currentMode !== 'free'); }
+function togglePhotoEnhance(btn) { aiPhotoEnhance = !aiPhotoEnhance; btn.classList.toggle('active', aiPhotoEnhance); btn.innerText = aiPhotoEnhance ? "AI HD Clear: ON" : "AI HD Clear & Glow"; drawPreview(!isPaidUnlocked && currentMode !== 'free'); }
 
 function loadSampleData() {
   const s = modeConfigs[currentMode].sample;
@@ -336,7 +158,7 @@ async function saveDraftByMobile() {
   const payload = { savedAt: Date.now(), paid: isPaidUnlocked, mode: currentMode, tplIndex: currentTplIndex, photoShape, aiPhotoEnhance, photo: userPhotoDataUrl || '', name: document.getElementById('f_name').value, sub: document.getElementById('f_sub').value, contact: document.getElementById('f_contact').value, address: document.getElementById('f_address').value, exp: document.getElementById('f_exp').value, exp_place: document.getElementById('f_exp_place').value, f_1: document.getElementById('f_1')?.value || '', f_2: document.getElementById('f_2')?.value || '', f_3: document.getElementById('f_3')?.value || '', f_4: document.getElementById('f_4')?.value || '' };
   localStorage.setItem('rw_draft_' + cleanMob, JSON.stringify(payload));
   try { await fetch('/api/process', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save_draft', mobile: cleanMob, payload }) }); } catch (e) {}
-  alert("✅ Saved securely under Mobile: " + cleanMob + "\n• Only your mobile number can open this draft.\n• Automatically deleted from server after 24 hours.");
+  alert("Saved securely under Mobile: " + cleanMob + "\n• Only your mobile number can open this draft.\n• Automatically deleted from server after 24 hours.");
 }
 
 async function loadDraftByMobile() {
@@ -364,9 +186,9 @@ async function loadDraftByMobile() {
     img.onload = function() { const c = document.createElement('canvas'); c.width = 300; c.height = 300; c.getContext('2d').drawImage(img, 0, 0, 300, 300); userPhoto = c; drawPreview(!isPaidUnlocked && currentMode !== 'free'); };
     img.src = data.photo;
   }
-  if (data.paid) activateUnlockedUI("✅ Unlocked! Download clean PDF or JPG below:");
+  if (data.paid) activateUnlockedUI("Unlocked! Download clean PDF or JPG below:");
   else { updateActionButtons(); drawPreview(!isPaidUnlocked && currentMode !== 'free'); }
-  alert(`✅ Draft loaded for ${cleanMob} (${hrsLeft} hrs left before auto-delete).`);
+  alert(`Draft loaded for ${cleanMob} (${hrsLeft} hrs left before auto-delete).`);
 }
 
 function handlePhoto(e) {
@@ -385,7 +207,7 @@ function startVoice() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) return alert("Open in Google Chrome for voice typing.");
   const rec = new SpeechRecognition(); rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-  const btn = document.getElementById('micBtn'); btn.classList.add('listening'); btn.innerText = "🎙️ Sun Raha Hoon... Boliye!";
+  const btn = document.getElementById('micBtn'); btn.classList.add('listening'); btn.innerText = "Sun Raha Hoon... Boliye!";
   rec.onresult = async (event) => {
     const spoken = event.results[0][0].transcript;
     document.getElementById('voiceStatus').innerText = "AI Sorting: \"" + spoken + "\"";
@@ -394,11 +216,11 @@ function startVoice() {
       const data = await res.json();
       ['name','sub','contact','address','exp','exp_place'].forEach(k => { if (data[k]) document.getElementById('f_' + k).value = data[k]; });
       ['f_1','f_2','f_3','f_4'].forEach(id => { if (data[id] && document.getElementById(id)) document.getElementById(id).value = data[id]; });
-      document.getElementById('voiceStatus').innerText = "✅ Auto-filled!";
+      document.getElementById('voiceStatus').innerText = "Auto-filled!";
     } catch (err) { if (document.getElementById('f_1')) document.getElementById('f_1').value = spoken; }
     drawPreview(!isPaidUnlocked && currentMode !== 'free');
   };
-  rec.onend = () => { btn.classList.remove('listening'); btn.innerText = "🎤 Bol Kar AI Se Bharein (Hindi / English)"; };
+  rec.onend = () => { btn.classList.remove('listening'); btn.innerText = "Bol Kar AI Se Bharein (Hindi / English)"; };
   rec.start();
 }
 
@@ -478,10 +300,8 @@ function drawPreview(withWatermark) {
   drawSacredBackground(ctx, canvas.width, canvas.height, tpl.motif, tpl.primary);
   ctx.strokeStyle = tpl.primary; ctx.lineWidth = tpl.border; ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
   if (tpl.layout === 'royal' || tpl.layout === 'double') { ctx.lineWidth = 1.5; ctx.strokeRect(19, 19, canvas.width - 38, canvas.height - 38); }
-
   let leftX = 28, contentW = canvas.width - 56;
   if (tpl.layout === 'sidebar') { ctx.fillStyle = tpl.primary + "16"; ctx.fillRect(14, 58, 130, canvas.height - 72); }
-
   ctx.fillStyle = tpl.primary; ctx.fillRect(12, 12, canvas.width - 24, 46);
   ctx.fillStyle = "#ffffff"; ctx.font = "bold 13.5px sans-serif"; ctx.textAlign = "center"; ctx.fillText(headerTitle, canvas.width / 2, 40);
 
@@ -503,11 +323,9 @@ function drawPreview(withWatermark) {
   ctx.font = "11.5px sans-serif"; ctx.fillStyle = "#334155";
   ctx.fillText(document.getElementById('f_contact').value || cfg.sample.contact, leftX, 125);
   ctx.fillText(document.getElementById('f_address').value || cfg.sample.address, leftX, 142);
-
   const expVal = document.getElementById('f_exp').value || cfg.sample.exp, expPlace = document.getElementById('f_exp_place').value || cfg.sample.exp_place;
   ctx.fillStyle = "#0f172a"; ctx.font = "bold 11.5px sans-serif";
-  ctx.fillText(`💼 ${expVal}  |  📍 ${expPlace}`, leftX, 160);
-
+  ctx.fillText(`${expVal} | ${expPlace}`, leftX, 160);
   ctx.strokeStyle = tpl.primary + "55"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(leftX, 172); ctx.lineTo(canvas.width - 28, 172); ctx.stroke();
 
   let y = 194;
@@ -526,7 +344,7 @@ function drawPreview(withWatermark) {
 }
 
 async function unlockCleanFiles() {
-  if (isPaidUnlocked) { activateUnlockedUI("👑 Admin Free Mode Active — Unlimited clean PDF & JPG downloads:"); return; }
+  if (isPaidUnlocked) { activateUnlockedUI("Admin Free Mode Active — Unlimited clean PDF & JPG downloads:"); return; }
   const orderRes = await fetch('/api/process', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'create_order', amount: getCurrentPricePaise() }) });
   const order = await orderRes.json();
   const prefillPhone = savedCustomerMobile || (document.getElementById('f_contact').value.replace(/\D/g, '').slice(-10));
@@ -536,7 +354,7 @@ async function unlockCleanFiles() {
     handler: async function (response) {
       const verifyRes = await fetch('/api/process', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify_payment', ...response }) });
       const result = await verifyRes.json();
-      if (result.verified) activateUnlockedUI("✅ Unlocked! Download your clean A4 PDF or HD JPG below:");
+      if (result.verified) activateUnlockedUI("Unlocked! Download your clean A4 PDF or HD JPG below:");
       else alert("Verification issue. Save Payment ID: " + response.razorpay_payment_id);
     },
     theme: { color: "#4f46e5" }
@@ -545,27 +363,109 @@ async function unlockCleanFiles() {
 
 function downloadCleanPDF() {
   drawPreview(false);
-  const canvas = document.getElementById('previewCanvas'), imgData = canvas.toDataURL('image/jpeg', 1.0), { jsPDF } = window.jspdf,
-Use code with caution.
-pdf = new jsPDF('p', 'mm', 'a4');
-pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-pdf.save(${currentMode}-ResumeWala.pdf);
+  const canvas = document.getElementById('previewCanvas'), imgData = canvas.toDataURL('image/jpeg', 1.0), { jsPDF } = window.jspdf, pdf = new jsPDF('p', 'mm', 'a4');
+  pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+  pdf.save(`${currentMode}-ResumeWala.pdf`);
 }
+
 function downloadCleanJPG() {
-drawPreview(false);
-const canvas = document.getElementById('previewCanvas'), link = document.createElement('a');
+  drawPreview(false);
+  const canvas = document.getElementById('previewCanvas'),
+link = document.createElement('a');
 link.download = ${currentMode}-ResumeWala.jpg; link.href = canvas.toDataURL('image/jpeg', 0.96); link.click();
 }
 const params = new URLSearchParams(window.location.search), urlMode = params.get('mode'), activeMode = modeConfigs[urlMode] ? urlMode : 'free';
 setMode(activeMode, document.querySelector(.mode-${activeMode}));
-if (params.get('admin') === '1') adminFreeUnlock();
+if (params.get('admin') === '1') adminFreeUnlock();</Section>
 
----
+<Section>
+<Heading level="2">3. File 3: api/process.js</Heading>
 
-### Why This Solves the Issue Completely
-* **Clean Separation:** `index.html` only holds the page layout and links to `<script src="app.js"></script>`, so you never have to paste giant single files again.
-* **Instant Auto-Deploy:** As soon as you commit `index.html` and `app.js` in GitHub, Vercel automatically rebuilds **`resumewala-seven.vercel.app`** in about 10 seconds.
+1. Open `api/process.js` in GitHub, press **Ctrl + A**, and press **Backspace** [0.1.3, 0.1.58].
+2. Copy and paste this complete backend code and click **Commit changes** [0.1.58]:
+
+```javascript
+import crypto from 'crypto';
+
+export default async function handler(req, res) {
+if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+const { action } = req.body;
+if (action === 'save_draft') {
+const { mobile, payload } = req.body;
+const cleanMob = String(mobile || '').replace(/\D/g, '').slice(-10);
+if (cleanMob.length !== 10) return res.status(400).json({ error: 'Invalid 10-digit mobile' });
+const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+if (!kvUrl || !kvToken) return res.status(200).json({ saved: true, localOnly: true });
+await fetch(${kvUrl}/set/rw_draft_${cleanMob}?EX=86400, {
+method: 'POST',
+headers: { Authorization: Bearer ${kvToken}, 'Content-Type': 'application/json' },
+body: JSON.stringify(payload)
+});
+return res.status(200).json({ saved: true, expiresInHours: 24 });
+}
+if (action === 'load_draft') {
+const cleanMob = String(req.body.mobile || '').replace(/\D/g, '').slice(-10);
+if (cleanMob.length !== 10) return res.status(400).json({ error: 'Invalid 10-digit mobile' });
+const kvUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const kvToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+if (!kvUrl || !kvToken) return res.status(200).json({ found: false, localOnly: true });
+const getRes = await fetch(${kvUrl}/get/rw_draft_${cleanMob}, {
+headers: { Authorization: Bearer ${kvToken} }
+});
+const getData = await getRes.json();
+if (!getData || !getData.result) return res.status(200).json({ found: false });
+const ttlRes = await fetch(${kvUrl}/ttl/rw_draft_${cleanMob}, {
+headers: { Authorization: Bearer ${kvToken} }
+});
+const ttlData = await ttlRes.json();
+const parsed = typeof getData.result === 'string' ? JSON.parse(getData.result) : getData.result;
+return res.status(200).json({
+found: true,
+data: parsed,
+hoursLeft: Math.max(1, Math.ceil((ttlData.result || 3600) / 3600))
+});
+}
+if (action === 'parse_voice') {
+const { text, mode } = req.body;
+const prompt = Extract resume/biodata details from this spoken Hindi/English text: "${text}" for mode "${mode}". Return ONLY valid JSON with keys: name, sub, contact, address, exp, exp_place, f_1, f_2, f_3, f_4. Leave unknown fields as empty string "".;
+const geminiUrl = https://googleapis.com{process.env.GEMINI_API_KEY};
+const geminiRes = await fetch(geminiUrl, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+});
+const data = await geminiRes.json();
+const firstCand = (data.candidates || []) [0] || {};
+const firstPart = ((firstCand.content || {}).parts || []) [0] || {};
+const raw = firstPart.text || '{}';
+const cleanJson = raw.replace(/json|/g, '').trim();
+return res.status(200).json(JSON.parse(cleanJson));
+}
+if (action === 'create_order') {
+const allowedAmounts = [1000, 1500, 2000, 2500, 3000, 3500];
+const amount = allowedAmounts.includes(Number(req.body.amount)) ? Number(req.body.amount) : 1500;
+const auth = Buffer.from(${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}).toString('base64');
+const orderRes = await fetch('razorpay.com', {
+method: 'POST',
+headers: { Authorization: Basic ${auth}, 'Content-Type': 'application/json' },
+body: JSON.stringify({ amount, currency: 'INR', receipt: rcpt_${Date.now()} })
+});
+const order = await orderRes.json();
+return res.status(200).json({ ...order, key_id: process.env.RAZORPAY_KEY_ID });
+}
+if (action === 'verify_payment') {
+const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;
+const expected = crypto
+.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
+.update(${razorpay_order_id}|${razorpay_payment_id})
+.digest('hex');
+return res.status(200).json({ verified: expected === razorpay_signature });
+}
+return res.status(400).json({ error: 'Invalid action' });
+}
+</Section>
 
 <FollowUp>
-Once both `index.html` and `app.js` are committed on GitHub, let me know if you want help **connecting your custom `.in` domain** in Vercel!
+Once all three files are committed on GitHub, refresh **resumewala-seven.vercel.app** and let me know if you want help **connecting your custom `.in` domain** or **testing any button**!
 </FollowUp>
