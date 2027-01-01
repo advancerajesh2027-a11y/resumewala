@@ -363,16 +363,19 @@ async function unlockCleanFiles() {
 
 function downloadCleanPDF() {
   drawPreview(false);
-  const canvas = document.getElementById('previewCanvas'), imgData = canvas.toDataURL('image/jpeg', 1.0), { jsPDF } = window.jspdf, pdf = new jsPDF('p', 'mm', 'a4');
-  pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-  pdf.save(`${currentMode}-ResumeWala.pdf`);
-}
-
-function downloadCleanJPG() {
-  drawPreview(false);
-  const canvas = document.getElementById('previewCanvas'), link = document.createElement('a');
-  link.download = `${currentMode}-ResumeWala.jpg`; link.href = canvas.toDataURL('image/jpeg', 0.96); link.click();
-}
+  const canvas = document.getElementById('previewCanvas');
+  const imgData = canvas.toDataURL('image/jpeg', 1.0);
+  if (window.jspdf && window.jspdf.jsPDF) {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+    pdf.save(`${currentMode}-ResumeWala.pdf`);
+  } else {
+    const link = document.createElement('a');
+    link.download = `${currentMode}-ResumeWala.jpg`;
+    link.href = imgData;
+    link.click();
+  }
 
 const params = new URLSearchParams(window.location.search), urlMode = params.get('mode'), activeMode = modeConfigs[urlMode] ? urlMode : 'free';
 setMode(activeMode, document.querySelector(`.mode-${activeMode}`));
